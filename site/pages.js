@@ -27,6 +27,13 @@ const hl = (text, word) => esc(text).replace(esc(word), `<span class="hl">${esc(
 // Same highlight for texts that mark the word themselves: 'Das *Problem*: …' (landing.js).
 const mark = (text) => hl(text.replaceAll('*', ''), text.match(/\*(.+?)\*/)[1]);
 
+// Text with links to other pages: '… unsere [Büroreinigung](bueroreinigung) …' (landing.js). The target is a service key or 'bauunternehmen'.
+const rich = (text, url) =>
+    esc(text).replace(/\[(.+?)\]\((\w+)\)/g, (_, label, key) => {
+        if (!gb.services[key] && key !== 'bauunternehmen') throw new Error(`Unknown link target "${key}" in landing.js`);
+        return `<a href="${url(gb.services[key] ? `leistungen/${key}/` : 'bauunternehmen/')}" class="font-medium text-brand underline underline-offset-2 hover:text-signal-deep">${label}</a>`;
+    });
+
 /* ---------------------------------------------------------------- icons */
 
 const icon = {
@@ -328,11 +335,36 @@ const faqData = (faq) =>
         mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     });
 
+// Service page for Google: what is offered, by whom and where, plus its place in the site (Startseite › Leistungen › …).
+const serviceData = (key, s) => {
+    const page = `${gb.siteUrl}/leistungen/${key}/`;
+    const crumbs = [['Startseite', `${gb.siteUrl}/`], ['Leistungen', `${gb.siteUrl}/leistungen/`], [s.title, page]];
+    return (
+        jsonLd({
+            '@context': 'https://schema.org',
+            '@type': 'Service',
+            name: s.title,
+            serviceType: s.title,
+            description: s.description,
+            url: page,
+            image: `${gb.siteUrl}/images/leistungen/${key}.jpg`,
+            areaServed: s.area === 'ganz Bayern' ? { '@type': 'State', name: 'Bayern' } : { '@type': 'City', name: 'München' },
+            provider: { '@type': 'LocalBusiness', '@id': `${gb.siteUrl}/#firma`, name: gb.name, url: `${gb.siteUrl}/`, telephone: gb.contact.phone.replace(/\s/g, '') },
+        }) +
+        jsonLd({
+            '@context': 'https://schema.org',
+            '@type': 'BreadcrumbList',
+            itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
+        })
+    );
+};
+
 /* --------------------------------------------------------------- layout */
 
 // title: the full browser-tab / Google title. description: the text under the Google result.
-// head: extra tags for <head>, e.g. structured data.
-function layout(ctx, { title, description = gb.homeDescription, head = '', body }) {
+// head: extra tags for <head>, e.g. structured data. image: photo (path in public/) shown when the page is shared.
+function layout(ctx, { title, description = gb.homeDescription, head = '', image, body }) {
+    const shareImage = `${gb.siteUrl}/${image ?? 'apple-touch-icon.png'}`;
     const pageUrl = `${gb.siteUrl}/${ctx.path}`;
     // The site is German only: hreflang says so explicitly (de + x-default point to the same page).
     const canonical = ctx.path === null ? '' : `
@@ -358,12 +390,12 @@ function layout(ctx, { title, description = gb.homeDescription, head = '', body 
     <meta property="og:type" content="website">
     <meta property="og:locale" content="de_DE">
     <meta property="og:site_name" content="${esc(gb.name)}">
-    <meta property="og:image" content="${gb.siteUrl}/apple-touch-icon.png">
+    <meta property="og:image" content="${shareImage}">
     <meta property="article:modified_time" content="${buildDate}">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="${image ? 'summary_large_image' : 'summary'}">
     <meta name="twitter:title" content="${esc(title)}">
     <meta name="twitter:description" content="${esc(description)}">
-    <meta name="twitter:image" content="${gb.siteUrl}/apple-touch-icon.png">
+    <meta name="twitter:image" content="${shareImage}">
     <link rel="manifest" href="/site.webmanifest">${canonical}
     <!-- Ownership proof for Google Search Console — keep it, or Search Console loses access. -->
     <meta name="google-site-verification" content="hM1Rnfjfe5SjXZnyC5Ol7mLi7O48SRVqfC0Dk7GG6Nk">
@@ -453,7 +485,7 @@ function problemsSection({ heading, intro, points, photo }) {
                         </div>
                     </li>`)}
                 </ol>
-                <img data-reveal src="${photo[0]}" alt="${esc(photo[1])}" loading="lazy" class="aspect-[4/5] w-full rounded-2xl object-cover shadow-xl lg:aspect-[5/6]">
+                <img data-reveal src="${photo[0]}" alt="${esc(photo[1])}" width="900" height="1080" loading="lazy" class="aspect-[4/5] w-full rounded-2xl object-cover shadow-xl lg:aspect-[5/6]">
             </div>
         </div>
     </section>`;
@@ -823,14 +855,15 @@ function leistungenPage(ctx, photos) {
     const cardImage = (key) => url(photos.has(key) ? `images/leistungen/thumb/${key}.jpg` : `images/leistungen/${key}.svg`);
     return layout(ctx, {
         title: 'Leistungen: Reinigung, Abbruch & Montage | GoganBau',
-        description: 'Alle Leistungen von GoganBau: Gebäudereinigung in München und Umkreis, Abbruch, Entkernung, Rückbau und Kernbohrungen in ganz Bayern, Tektalan-Montage und Baustellenlogistik.',
+        description: 'Leistungen von GoganBau: Gebäudereinigung in München und Umkreis, Abbruch, Entkernung, Rückbau und Kernbohrungen in ganz Bayern. Kostenloses Angebot.',
         body: `
     <section class="pt-28 pb-20 lg:pt-36 lg:pb-28">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div class="max-w-2xl">
                 <p class="eyebrow">Leistungen</p>
-                <h1 class="section-title mt-4">Unsere Leistungen.</h1>
-                <p class="mt-4 text-lg text-slate-600">Wählen Sie eine Leistung – dort finden Sie alle Details, das Einsatzgebiet und Antworten auf häufige Fragen.</p>
+                <h1 class="section-title mt-4">Gebäudereinigung, Abbruch und Rückbau in München und Bayern</h1>
+                <p class="mt-4 text-lg text-slate-600">Von der Büro- und Treppenhausreinigung in München bis zur Entkernung in ganz Bayern: Wählen Sie eine Leistung – dort finden Sie alle Details, das Einsatzgebiet und Antworten auf häufige Fragen.</p>
+                <p class="mt-3 text-slate-600">Sie suchen Verstärkung für Ihre Baustelle? Lesen Sie, wie wir <a href="${url('bauunternehmen/')}" class="font-medium text-brand underline underline-offset-2 hover:text-signal-deep">als Subunternehmer für Bauunternehmen</a> arbeiten.</p>
             </div>
             ${each(groups, ([, label, list]) => {
                 const area = list[0]?.[1].area;
@@ -862,19 +895,24 @@ function leistungenPage(ctx, photos) {
     });
 }
 
-// Services that fit together on a job (shown under "Weitere Leistungen"); the rest: same group.
+// Services that fit together on a job (shown under "Weitere Leistungen").
 const related = {
     abbruch: ['entkernung', 'rueckbau', 'kernbohrungen', 'baureinigung'],
     entkernung: ['abbruch', 'rueckbau', 'baureinigung', 'bauendreinigung'],
-    rueckbau: ['abbruch', 'entkernung', 'baureinigung', 'logistik'],
+    rueckbau: ['abbruch', 'entkernung', 'kernbohrungen', 'logistik'],
     kernbohrungen: ['abbruch', 'entkernung', 'rueckbau', 'baureinigung'],
     baureinigung: ['bauendreinigung', 'entkernung', 'abbruch', 'grundreinigung'],
     bauendreinigung: ['baureinigung', 'grundreinigung', 'gebaeudereinigung', 'entkernung'],
+    unterhaltsreinigung: ['bueroreinigung', 'treppenhausreinigung', 'praxisreinigung', 'grundreinigung'],
+    bueroreinigung: ['unterhaltsreinigung', 'grundreinigung', 'praxisreinigung', 'gebaeudereinigung'],
+    grundreinigung: ['unterhaltsreinigung', 'treppenhausreinigung', 'praxisreinigung', 'bauendreinigung'],
+    treppenhausreinigung: ['gebaeudereinigung', 'unterhaltsreinigung', 'grundreinigung', 'bueroreinigung'],
+    gebaeudereinigung: ['treppenhausreinigung', 'bueroreinigung', 'unterhaltsreinigung', 'bauendreinigung'],
+    praxisreinigung: ['unterhaltsreinigung', 'grundreinigung', 'bueroreinigung', 'gebaeudereinigung'],
+    tektalan: ['logistik', 'kernbohrungen', 'abbruch', 'baureinigung'],
+    logistik: ['tektalan', 'rueckbau', 'abbruch', 'baureinigung'],
 };
-const relatedServices = (key) =>
-    (related[key] ?? services.filter(([k, o]) => k !== key && o.group === gb.services[key].group).map(([k]) => k))
-        .slice(0, 4)
-        .map((k) => [k, gb.services[k]]);
+const relatedServices = (key) => related[key].map((k) => [k, gb.services[k]]);
 
 function servicePage(ctx, key, projects, photo) {
     const { url } = ctx;
@@ -893,14 +931,18 @@ function servicePage(ctx, key, projects, photo) {
     return layout(ctx, {
         title: s.seoTitle,
         description: s.description,
-        head: faqData(s.faq),
+        head: serviceData(key, s) + faqData(s.faq),
+        image: photo ? `images/leistungen/${key}.jpg` : undefined,
         body: `
     <section class="bg-white pt-24 pb-16 lg:pt-32 lg:pb-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <a href="${url('leistungen/')}" class="inline-flex items-center gap-2 py-2 text-sm text-mist hover:text-brand">
-                <svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
-                Alle Leistungen
-            </a>
+            <nav aria-label="Brotkrumen">
+                <ol class="flex flex-wrap items-center gap-x-2 text-sm text-mist">
+                    <li><a href="${url()}" class="inline-block py-2 hover:text-brand">Startseite</a></li>
+                    <li class="flex items-center gap-2">${icon.chevronRight('size-3.5')} <a href="${url('leistungen/')}" class="inline-block py-2 hover:text-brand">Leistungen</a></li>
+                    <li class="flex items-center gap-2 text-ink" aria-current="page">${icon.chevronRight('size-3.5')} ${esc(s.title)}</li>
+                </ol>
+            </nav>
             <div class="mx-auto mt-6 max-w-4xl text-center">
                 <h1 class="font-display text-[2rem] leading-[1.15] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">${mark(t.h1)}</h1>
                 <p class="mx-auto mt-6 max-w-3xl text-lg text-slate-600">${esc(t.lead)}</p>
@@ -938,12 +980,12 @@ function servicePage(ctx, key, projects, photo) {
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             <div data-reveal class="mx-auto max-w-3xl text-center">
                 <h2 class="section-title">${mark(t.details.h2)}</h2>
-                <p class="mt-5 text-lg text-slate-600">${esc(t.details.intro)}</p>
+                <p class="mt-5 text-lg text-slate-600">${rich(t.details.intro, url)}</p>
             </div>
             <div class="mt-12 grid gap-x-14 gap-y-10 ${t.details.blocks.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}">
                 ${each(t.details.blocks, ([title, text]) => `<div data-reveal class="border-l-2 border-signal pl-6">
                     <h3 class="font-display text-xl font-bold text-ink">${esc(title)}</h3>
-                    <p class="mt-3 text-slate-600">${esc(text)}</p>
+                    <p class="mt-3 text-slate-600">${rich(text, url)}</p>
                 </div>`)}
             </div>
             <h3 class="mt-16 text-center font-display text-2xl font-bold text-ink">Leistungsumfang im Überblick</h3>
@@ -1039,6 +1081,7 @@ function b2bPage(ctx) {
         title: b.seoTitle,
         description: b.description,
         head: faqData(landing.b2b.faq),
+        image: 'images/leistungen/entkernung.jpg',
         body: `
     <section class="pt-24 pb-16 lg:pt-36 lg:pb-24">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">
@@ -1116,6 +1159,7 @@ function b2bPage(ctx) {
 function legalPage(ctx, title, body, { draft = false } = {}) {
     return layout(ctx, {
         title: `${title} · ${gb.name}`,
+        description: `${title} der Website von ${gb.name}, ${gb.contact.city}.`,
         body: `
     <section class="pt-28 pb-24 lg:pt-36">
         <div class="mx-auto max-w-3xl px-4 sm:px-6">

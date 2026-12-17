@@ -7,9 +7,10 @@
  * lead: intro under the h1 · problem.points / solution.points: [title, text], answering each other 1:1
  * details.blocks: [h3, text] · benefits.items: [icon, title, text] (icons: lineIcon in pages.js)
  * steps.items: [title, text]
+ * Links inside details texts: [link text](service key) or [link text](bauunternehmen).
  *
  * Write for this one service — repeated text across pages is bad for Google. Only state facts:
- * no heavy machinery, no disposal, window or facade cleaning, no fixed prices or guarantees.
+ * no heavy machinery, no window or facade cleaning, no fixed prices or guarantees.
  */
 export default {
     unterhaltsreinigung: {
@@ -35,12 +36,12 @@ export default {
         },
         details: {
             h2: 'Unsere Leistungen in der *Unterhaltsreinigung*',
-            intro: 'Die Unterhaltsreinigung ist die laufende Pflege Ihrer Räume. Sie hält Böden, Oberflächen und Sanitäranlagen dauerhaft in gutem Zustand. Welche Aufgaben dazugehören, entscheiden Sie.',
+            intro: 'Die Unterhaltsreinigung ist die laufende Pflege Ihrer Räume. Sie hält Böden, Oberflächen und Sanitäranlagen dauerhaft in gutem Zustand. Reinigungsmittel und Geräte bringen wir mit. Welche Aufgaben dazugehören, entscheiden Sie.',
             blocks: [
-                ['Böden, Oberflächen und Kontaktflächen', 'Wir saugen und wischen Böden, reinigen Tische, Ablagen und Fensterbänke und nehmen uns Türklinken und Lichtschalter vor – die Stellen, die täglich durch viele Hände gehen.'],
+                ['Böden, Oberflächen und Kontaktflächen', 'Wir saugen und wischen Böden, reinigen Tische, Ablagen und Fensterbänke und nehmen uns Türklinken und Lichtschalter vor – die Stellen, die täglich durch viele Hände gehen. Den Aufgang übernimmt auf Wunsch unsere [Treppenhausreinigung](treppenhausreinigung).'],
                 ['Sanitäranlagen und Teeküchen', 'WCs, Waschbecken, Spülen und Arbeitsplatten werden in jedem vereinbarten Durchgang gereinigt, Abfallbehälter geleert. Gerade hier merken Mitarbeiter und Besucher sofort, ob der Plan stimmt.'],
-                ['Reinigungsintervalle nach Nutzung', 'Ein Showroom mit Laufkundschaft braucht einen anderen Rhythmus als ein kleines Büro. Wir stimmen die Intervalle raumweise ab: täglich, mehrmals pro Woche, wöchentlich oder monatlich.'],
-                ['Reinigungsfirma wechseln', 'Sie sind mit Ihrem jetzigen Dienstleister unzufrieden? Wir besprechen Umfang, Plan und Startdatum mit Ihnen, sodass die neue Reinigung direkt an die alte anschließt.'],
+                ['Reinigungsintervalle nach Nutzung', 'Ein Showroom mit Laufkundschaft braucht einen anderen Rhythmus als die [Büroreinigung](bueroreinigung) für ein kleines Team. Wir stimmen die Intervalle raumweise ab: täglich, mehrmals pro Woche, wöchentlich oder monatlich.'],
+                ['Reinigungsfirma wechseln', 'Sie sind mit Ihrem jetzigen Dienstleister unzufrieden? Wir besprechen Umfang, Plan und Startdatum mit Ihnen, sodass die neue Reinigung direkt an die alte anschließt. Auf Wunsch beginnt sie mit einer [Grundreinigung](grundreinigung).'],
             ],
         },
         benefits: {
@@ -90,8 +91,8 @@ export default {
             blocks: [
                 ['Arbeitsplätze und Besprechungsräume', 'Wir reinigen Schreibtische, Konferenztische, Fensterbänke und Ablagen. Unterlagen und Geräte bleiben, wo sie sind. Was wir nicht berühren sollen, halten wir vorher gemeinsam fest.'],
                 ['Empfang, Flure und Glastüren', 'Der Eingangsbereich ist das Erste, was Kunden und Bewerber sehen. Wir kümmern uns um Theke, Sitzbereich, Böden, Glastüren und Türklinken.'],
-                ['Teeküche, Sozialräume und Büro-WC', 'Spüle, Arbeitsflächen, Tische und Sanitärobjekte werden gereinigt, Abfallbehälter geleert. Das sind die Räume, in denen Sauberkeit im Team am meisten zählt.'],
-                ['Büroreinigung täglich oder wöchentlich', 'Viele Büros kommen mit zwei bis drei Terminen pro Woche gut aus, größere Teams brauchen oft tägliche Reinigung. Wächst Ihr Büro, passen wir den Rhythmus an.'],
+                ['Teeküche, Sozialräume und Büro-WC', 'Spüle, Arbeitsflächen, Tische und Sanitärobjekte werden gereinigt, Abfallbehälter geleert. Das sind die Räume, in denen Sauberkeit im Team am meisten zählt. Gegen festsitzenden Kalk und Schmutz hilft eine [Grundreinigung](grundreinigung).'],
+                ['Büroreinigung täglich oder wöchentlich', 'Viele Büros kommen mit zwei bis drei Terminen pro Woche gut aus, größere Teams brauchen oft tägliche Reinigung. Für Läden und andere Gewerbeflächen gibt es unsere [Unterhaltsreinigung](unterhaltsreinigung).'],
             ],
         },
         benefits: {
@@ -137,11 +138,11 @@ export default {
         },
         details: {
             h2: 'Leistungen unserer *Grundreinigung*',
-            intro: 'Die Grundreinigung ist eine Intensivreinigung. Sie geht dorthin, wo die Unterhaltsreinigung aufhört, und bringt Büros, Praxen und Gewerbeflächen zurück in einen gepflegten Grundzustand.',
+            intro: 'Die Grundreinigung ist eine Intensivreinigung. Sie geht dorthin, wo die [Unterhaltsreinigung](unterhaltsreinigung) aufhört, und bringt Büros, Praxen und Gewerbeflächen zurück in einen gepflegten Grundzustand.',
             blocks: [
-                ['Grundreinigung von Böden', 'Hartböden reinigen wir mit Scheuersaug- oder Einscheibenmaschine und lösen so auch älteren Schmutz aus Struktur und Fugen. In Ecken und an Rändern arbeiten wir von Hand nach.'],
+                ['Grundreinigung von Böden', 'Hartböden reinigen wir mit eigener Scheuersaug- oder Einscheibenmaschine und lösen so auch älteren Schmutz aus Struktur und Fugen. In Ecken und an Rändern arbeiten wir von Hand nach.'],
                 ['Sanitärräume und Küchen', 'Wir entfernen Kalk und Ablagerungen an Armaturen, Waschbecken, Fliesen und Duschbereichen und reinigen Küchen und Teeküchen gründlich durch.'],
-                ['Grundreinigung bei Auszug und Mieterwechsel', 'Vor der Rückgabe oder Neuvermietung reinigen wir die leere Fläche komplett. Das hilft Mietern, Vermietern und Hausverwaltungen, sie ordentlich zu übergeben.'],
+                ['Grundreinigung bei Auszug und Mieterwechsel', 'Vor der Rückgabe oder Neuvermietung reinigen wir die leere Fläche komplett. Das hilft Mietern, Vermietern und Hausverwaltungen, sie ordentlich zu übergeben. Nach Bauarbeiten ist die [Bauendreinigung](bauendreinigung) die richtige Wahl.'],
                 ['Jährliche Grundreinigung', 'Als Ergänzung zur laufenden Reinigung lohnt sich ein fester Termin im Jahr. Viele Betriebe nutzen dafür Ferien oder ruhige Wochen.'],
             ],
         },
@@ -192,8 +193,8 @@ export default {
             blocks: [
                 ['Treppen, Podeste und Geländer', 'Wir kehren oder saugen und wischen Stufen und Podeste von oben nach unten. Handläufe und Geländer reinigen wir mit, weil sie täglich angefasst werden.'],
                 ['Hauseingang, Briefkästen und Klingeltableau', 'Der Eingangsbereich prägt den Eindruck der ganzen Immobilie. Wir reinigen Haustür, Briefkastenanlage, Klingelschilder und den Boden im Eingang.'],
-                ['Aufzug, Keller und Gemeinschaftsflächen', 'Aufzugskabine, Kellerabgang und Gemeinschaftsräume nehmen wir nach Absprache in den Reinigungsplan auf, auf Wunsch in größeren Abständen als das Treppenhaus.'],
-                ['Reinigung im Winter', 'Streusalz und Splitt hinterlassen Ränder und machen Böden stumpf. Nach der kalten Jahreszeit entfernen wir die Rückstände aus Eingang und Treppenhaus.'],
+                ['Aufzug, Keller und Gemeinschaftsflächen', 'Aufzugskabine, Kellerabgang und Gemeinschaftsräume nehmen wir nach Absprache in den Reinigungsplan auf, auf Wunsch in größeren Abständen als das Treppenhaus. Für das ganze Objekt gibt es unsere [Gebäudereinigung](gebaeudereinigung).'],
+                ['Reinigung im Winter', 'Streusalz und Splitt hinterlassen Ränder und machen Böden stumpf. Nach der kalten Jahreszeit entfernen wir die Rückstände aus Eingang und Treppenhaus, bei starken Spuren mit einer [Grundreinigung](grundreinigung) der Böden.'],
             ],
         },
         benefits: {
@@ -239,12 +240,12 @@ export default {
         },
         details: {
             h2: 'Leistungen der *Baureinigung*',
-            intro: 'Baureinigung, oft auch Baustellenreinigung genannt, umfasst die Grob- und Zwischenreinigung während der Bauzeit. Die Feinreinigung vor der Abnahme ist die Bauendreinigung.',
+            intro: 'Baureinigung, oft auch Baustellenreinigung genannt, umfasst die Grob- und Zwischenreinigung während der Bauzeit. Die Feinreinigung vor der Abnahme ist die [Bauendreinigung](bauendreinigung).',
             blocks: [
                 ['Baugrobreinigung', 'Wir tragen Baureste, Verpackungen und groben Schmutz zusammen, kehren die Flächen und machen sie wieder begehbar. Typisch ist das nach Rohbau, Abbruch oder Entkernung.'],
                 ['Bauzwischenreinigung', 'Zwischen Trockenbau, Estrich, Fliesen und Malerarbeiten saugen wir Baustaub und säubern Böden und Anschlüsse. So arbeitet das folgende Gewerk auf einem sauberen Untergrund.'],
-                ['Regelmäßige Baustellenreinigung', 'Bei längeren Bauzeiten vereinbaren wir feste Termine für Laufwege, Treppen und Aufenthaltsbereiche, vom Wohnungsbau bis zum Bürokomplex.'],
-                ['Baureinigung nach Abbruch und Entkernung', 'Weil wir auch Abbruch und Entkernung ausführen, bekommen Sie Rückbau und Reinigung auf Wunsch von einem Team. Die Flächen übergeben wir besenrein.'],
+                ['Regelmäßige Baustellenreinigung', 'Bei längeren Bauzeiten vereinbaren wir feste Termine für Laufwege, Treppen und Aufenthaltsbereiche, vom Wohnungsbau bis zum Bürokomplex. Mehr dazu lesen Sie unter [Subunternehmer für Bauunternehmen](bauunternehmen).'],
+                ['Baureinigung nach Abbruch und Entkernung', 'Weil wir auch [Abbrucharbeiten](abbruch) und [Entkernung](entkernung) ausführen, bekommen Sie Rückbau und Reinigung auf Wunsch von einem Team. Die Flächen übergeben wir besenrein.'],
             ],
         },
         benefits: {
@@ -290,12 +291,12 @@ export default {
         },
         details: {
             h2: 'Was zur *Bauendreinigung* gehört',
-            intro: 'Die Bauendreinigung heißt auch Baufeinreinigung oder Bauschlussreinigung. Sie findet statt, wenn alle Gewerke fertig sind, und macht das Objekt bezugsfertig.',
+            intro: 'Die Bauendreinigung heißt auch Baufeinreinigung oder Bauschlussreinigung. Sie findet statt, wenn alle Gewerke fertig sind, und macht das Objekt bezugsfertig. Während der Bauzeit übernimmt das die [Baureinigung](baureinigung).',
             blocks: [
                 ['Glasflächen, Rahmen und Falze', 'Wir entfernen Folien und Etiketten, reinigen Scheiben und Rahmen und holen den Staub aus den Fensterfalzen. Klares Glas lässt neue Räume sofort fertig wirken.'],
                 ['Böden, Fliesen und Sockelleisten', 'Nach dem Absaugen werden Böden passend zum Belag gereinigt. Fliesen, Ecken und Sockelleisten befreien wir von Staub und Resten der Verarbeitung.'],
                 ['Bäder, WCs und Einbauküchen', 'Sanitärobjekte, Armaturen, Spiegel, Arbeitsplatten und Schränke reinigen wir so, dass sie direkt genutzt werden können.'],
-                ['Wohnanlagen, Büros und Ladenflächen', 'Wir reinigen einzelne Wohnungen und Einfamilienhäuser genauso wie Mehrfamilienhäuser und Bürogebäude. Bei größeren Objekten gehen wir etagenweise vor, passend zu Ihren Übergaben.'],
+                ['Wohnanlagen, Büros und Ladenflächen', 'Wir reinigen einzelne Wohnungen und Einfamilienhäuser genauso wie Mehrfamilienhäuser und Bürogebäude. Bei größeren Objekten gehen wir etagenweise vor. Nach dem Einzug folgt auf Wunsch die laufende [Gebäudereinigung](gebaeudereinigung).'],
             ],
         },
         benefits: {
@@ -343,10 +344,10 @@ export default {
             h2: 'Unsere Leistungen in der *Gebäudereinigung*',
             intro: 'Gewerbliche Gebäudereinigung bedeutet für uns, das ganze Objekt im Blick zu haben. Sie können alle Leistungen zusammen oder einzeln beauftragen.',
             blocks: [
-                ['Unterhaltsreinigung und Büroreinigung', 'Die laufende Reinigung von Büro- und Verwaltungsflächen, Sanitäranlagen und Sozialräumen bildet die Basis. Den Rhythmus legen wir für jeden Bereich einzeln fest.'],
-                ['Foyer, Aufzug und Treppenhaus', 'Gemeinschaftlich genutzte Flächen werden stark beansprucht. Wir reinigen Eingänge, Flure, Treppen und Aufzüge so oft, wie es die Besucherzahl verlangt.'],
-                ['Grund- und Sonderreinigung', 'Für stark verschmutzte Böden, leer stehende Einheiten oder die Zeit nach einer Veranstaltung planen wir einmalige Einsätze außerhalb des normalen Plans.'],
-                ['Reinigung nach Umbau und Sanierung', 'Wird im Gebäude gebaut, übernehmen wir auch Baureinigung und Bauendreinigung. Gerade bei laufendem Betrieb hilft es, wenn beides gemeinsam geplant wird.'],
+                ['Unterhaltsreinigung und Büroreinigung', '[Unterhaltsreinigung](unterhaltsreinigung) und [Büroreinigung](bueroreinigung) von Verwaltungsflächen, Sanitäranlagen und Sozialräumen bilden die Basis. Den Rhythmus legen wir für jeden Bereich einzeln fest.'],
+                ['Foyer, Aufzug und Treppenhaus', 'Gemeinschaftlich genutzte Flächen werden stark beansprucht. Wir reinigen Eingänge, Flure und Aufzüge so oft, wie es die Besucherzahl verlangt, und übernehmen die [Treppenhausreinigung](treppenhausreinigung).'],
+                ['Grund- und Sonderreinigung', 'Für stark verschmutzte Böden planen wir eine [Grundreinigung](grundreinigung), für leer stehende Einheiten oder die Zeit nach einer Veranstaltung einmalige Einsätze außerhalb des normalen Plans.'],
+                ['Reinigung nach Umbau und Sanierung', 'Wird im Gebäude gebaut, übernehmen wir auch [Baureinigung](baureinigung) und [Bauendreinigung](bauendreinigung). Sitzt eine Arztpraxis im Haus, gehört die [Praxisreinigung](praxisreinigung) dazu. Gerade bei laufendem Betrieb hilft es, wenn beides gemeinsam geplant wird.'],
             ],
         },
         benefits: {
@@ -396,8 +397,8 @@ export default {
             blocks: [
                 ['Empfang und Wartezimmer', 'Theke, Stühle, Tische, Garderobe und Boden: Hier beginnt der Besuch und hier entsteht der erste Eindruck. Wir reinigen diese Bereiche an jedem vereinbarten Termin.'],
                 ['Behandlungs- und Sprechzimmer', 'Wir reinigen Liegen, Stühle, Ablagen, Waschbecken und Böden. Welche Geräte und Flächen Ihr Team selbst übernimmt, halten wir vorher eindeutig fest.'],
-                ['Patienten-WC und Personalräume', 'Sanitärräume reinigen wir gründlich. Seife und Papierhandtücher füllen wir nach Absprache auf, damit morgens nichts fehlt.'],
-                ['Reinigung nach Praxisschluss', 'Abends oder an sprechstundenfreien Nachmittagen stören wir weder Patienten noch Abläufe. Die Zeiten passen wir an Ihre Sprechstunden an.'],
+                ['Patienten-WC und Personalräume', 'Sanitärräume reinigen wir gründlich, bei hartnäckigem Kalk hilft eine [Grundreinigung](grundreinigung). Seife und Papierhandtücher füllen wir nach Absprache auf, damit morgens nichts fehlt.'],
+                ['Reinigung nach Praxisschluss', 'Abends oder an sprechstundenfreien Nachmittagen stören wir weder Patienten noch Abläufe. Für Verwaltungsräume ohne Patienten genügt oft eine normale [Büroreinigung](bueroreinigung).'],
             ],
         },
         benefits: {
@@ -438,17 +439,17 @@ export default {
             points: [
                 ['Verstärkung für Ihr Projekt', 'Als Subunternehmer übernehmen wir einzelne Abschnitte oder springen ein, wenn der Zeitplan eng wird.'],
                 ['Präzise statt grob', 'Handgeführte Abbruchhämmer erlauben saubere Kanten und schonen angrenzende Bauteile.'],
-                ['Beräumte Flächen', 'Bauschutt sortieren wir und beräumen die Räume, damit es direkt weitergeht.'],
+                ['Beräumte Flächen', 'Wir sortieren und entsorgen den Bauschutt und beräumen die Räume, damit es direkt weitergeht.'],
             ],
         },
         details: {
             h2: 'Unsere Leistungen bei *Abbrucharbeiten*',
             intro: 'Als Abbruchfirma arbeiten wir in Wohnungen, Büros, Läden und Gewerbeflächen. Schwere Maschinen setzen wir nicht ein, unser Feld ist der Abbruch im Inneren.',
             blocks: [
-                ['Innenabbruch von Wänden und Mauerwerk', 'Wir brechen nichttragende Innenwände, Mauerwerk, Trockenbau und Vorwände ab, zum Beispiel um Grundrisse zu öffnen oder Räume neu aufzuteilen.'],
-                ['Teilabbruch einzelner Bereiche', 'Nicht immer muss alles raus. Beim Teilabbruch entfernen wir nur die vereinbarten Räume oder Bauteile und trennen sie sauber vom Bestand.'],
+                ['Innenabbruch von Wänden und Mauerwerk', 'Wir brechen nichttragende Innenwände, Mauerwerk, Trockenbau und Vorwände ab, zum Beispiel um Grundrisse zu öffnen. Für runde Öffnungen in Beton gibt es [Kernbohrungen](kernbohrungen).'],
+                ['Teilabbruch einzelner Bereiche', 'Nicht immer ist eine komplette [Entkernung](entkernung) nötig. Beim Teilabbruch entfernen wir nur die vereinbarten Räume oder Bauteile und trennen sie sauber vom Bestand.'],
                 ['Abbruch von Bad und Küche', 'Fliesen, Vorwände, Sanitärobjekte und Einbauten bauen wir ab, sodass Installateur und Fliesenleger auf einer freien Fläche beginnen.'],
-                ['Abbrucharbeiten als Subunternehmer', 'Bauunternehmen und Generalunternehmer in München, Augsburg, Ingolstadt, Regensburg und ganz Bayern setzen uns für Bauabschnitte oder als zusätzliche Kapazität ein.'],
+                ['Abbrucharbeiten als Subunternehmer', '[Bauunternehmen und Generalunternehmer](bauunternehmen) in München, Augsburg, Ingolstadt, Regensburg und ganz Bayern setzen uns für Bauabschnitte oder als zusätzliche Kapazität ein.'],
             ],
         },
         benefits: {
@@ -488,7 +489,7 @@ export default {
             text: 'Als Entkernungsfirma übernehmen wir den kompletten Innenausbau in einem Zug. Wir arbeiten uns von oben nach unten vor und halten die Bauleitung über den Stand auf dem Laufenden.',
             points: [
                 ['Vorher genau hinsehen', 'Wir klären Aufbau und Beläge anhand von Plänen, Fotos oder vor Ort. Zeigt sich unterwegs etwas Neues, besprechen wir es sofort.'],
-                ['Material sauber getrennt', 'Holz, Metall, Gips und Bauschutt trennen wir schon beim Ausbau.'],
+                ['Material sauber getrennt', 'Holz, Metall, Gips und Bauschutt trennen wir schon beim Ausbau und kümmern uns um die Entsorgung.'],
                 ['Ein Team für alles', 'Decken, Wände, Böden und Sanitär baut dieselbe Firma aus. Das spart Absprachen und Wartezeit.'],
             ],
         },
@@ -496,10 +497,10 @@ export default {
             h2: 'Leistungen bei der *Entkernung*',
             intro: 'Bei der Entkernung werden alle nichttragenden Bauteile und Einbauten entfernt. Übrig bleibt die tragende Struktur als Grundlage für Sanierung, Umbau oder neuen Innenausbau.',
             blocks: [
-                ['Trennwände, Trockenbau und Decken', 'Wir bauen leichte Trennwände, abgehängte Decken und Verkleidungen zurück, damit die Fläche offen ist und der Zustand des Rohbaus sichtbar wird.'],
+                ['Trennwände, Trockenbau und Decken', 'Wir bauen leichte Trennwände, abgehängte Decken und Verkleidungen zurück, damit der Zustand des Rohbaus sichtbar wird. Massive Innenwände gehören zu unseren [Abbrucharbeiten](abbruch).'],
                 ['Bodenbeläge, Fliesen und Estrich', 'Teppich, Parkett, Laminat und PVC entfernen wir samt Unterlagen. Fliesen schlagen wir ab, Estrich bauen wir mit handgeführten Geräten aus.'],
-                ['Bäder, Küchen und Einbauten', 'Sanitärobjekte, Küchenzeilen, Einbauschränke, Türen und Zargen demontieren wir und bereiten die Räume für neue Installationen vor.'],
-                ['Entkernung von Wohnung, Etage oder Gebäude', 'Ob Altbauwohnung, Büroetage oder Gewerbeimmobilie: Wir passen das Vorgehen an Größe, Zugang und Nutzung der Nachbarflächen an.'],
+                ['Bäder, Küchen und Einbauten', 'Sanitärobjekte, Küchenzeilen, Einbauschränke, Türen und Zargen demontieren wir und bereiten die Räume für neue Installationen vor. In München folgt auf Wunsch die [Baureinigung](baureinigung).'],
+                ['Entkernung von Wohnung, Etage oder Gebäude', 'Ob Altbauwohnung, Büroetage oder Gewerbeimmobilie: Wir passen das Vorgehen an Größe und Zugang an. Soll nur ein Mieterausbau weichen, ist [selektiver Rückbau](rueckbau) die passende Lösung.'],
             ],
         },
         benefits: {
@@ -540,17 +541,17 @@ export default {
             points: [
                 ['Planung vom Termin aus', 'Wir rechnen vom Übergabetag zurück und legen fest, wann welcher Bereich fertig sein muss.'],
                 ['Umfang Punkt für Punkt', 'Vor dem Start halten wir fest, welche Bauteile entfernt werden und welcher Zustand vereinbart ist.'],
-                ['Abschnitt für Abschnitt', 'Wir arbeiten mit handgeführten Geräten und halten Laufwege frei, auch im laufenden Bauablauf.'],
+                ['Abschnitt für Abschnitt', 'Wir arbeiten mit handgeführten Geräten und halten Laufwege frei, auch wenn Büro oder Laden geöffnet bleibt.'],
             ],
         },
         details: {
             h2: 'Leistungen unseres *Rückbaus*',
-            intro: 'Rückbau bedeutet, Bauteile geordnet auszubauen, statt sie einfach abzubrechen. Das hilft bei der Trennung der Materialien und schont die Bereiche, die bleiben.',
+            intro: 'Rückbau bedeutet, Bauteile geordnet auszubauen, statt sie wie beim [Abbruch](abbruch) einfach zu entfernen. Das hilft bei der Trennung der Materialien und schont die Bereiche, die bleiben.',
             blocks: [
                 ['Rückbau von Mieterausbauten', 'Trennwände, Glaswände, Teeküchen, Podeste und Beläge bauen wir zurück, bis die Fläche dem vereinbarten Zustand entspricht. Das betrifft vor allem Büros vor dem Auszug.'],
-                ['Rückbau von Ladenflächen', 'Vor dem Mieterwechsel im Einzelhandel entfernen wir Einbauten, Verkleidungen und Trockenbau und übergeben die Fläche beräumt.'],
-                ['Selektiver Rückbau nach Material', 'Holz, Metall, Gips und Bauschutt trennen wir direkt beim Ausbau. Sortenreines Material erleichtert die weitere Verwertung.'],
-                ['Rückbau als Vorbereitung für den Umbau', 'Wird nur ein Teil des Gebäudes verändert, bauen wir genau diesen Abschnitt zurück, damit die nächsten Gewerke ohne Pause anschließen.'],
+                ['Rückbau von Ladenflächen', 'Vor dem Mieterwechsel im Einzelhandel entfernen wir Einbauten, Verkleidungen und Trockenbau. In München übergeben wir die Fläche nach einer [Grundreinigung](grundreinigung) auch gereinigt.'],
+                ['Selektiver Rückbau nach Material', 'Holz, Metall, Gips und Bauschutt trennen wir direkt beim Ausbau. Sortenreines Material erleichtert die Verwertung, und die Entsorgung übernehmen wir.'],
+                ['Rückbau als Vorbereitung für den Umbau', 'Wird nur ein Teil des Gebäudes verändert, bauen wir genau diesen Abschnitt zurück, damit die nächsten Gewerke anschließen. Muss der ganze Innenausbau raus, hilft eine [Entkernung](entkernung).'],
             ],
         },
         benefits: {
@@ -596,12 +597,12 @@ export default {
         },
         details: {
             h2: 'Leistungen rund um *Kernbohrungen*',
-            intro: 'Als Kernbohrfirma arbeiten wir für Haustechnik-Firmen, Bauunternehmen und Generalunternehmer, im Neubau ebenso wie beim Umbau im Bestand.',
+            intro: 'Als Kernbohrfirma arbeiten wir für Haustechnik-Firmen, [Bauunternehmen und Generalunternehmer](bauunternehmen), im Neubau ebenso wie beim Umbau im Bestand.',
             blocks: [
                 ['Kernbohrung für Lüftung und Klimaanlage', 'Zu- und Abluft, Dunstabzug, Klimaleitungen: Wir bohren die Wandöffnung im benötigten Durchmesser, damit Rohr und Dämmung sauber durchpassen.'],
-                ['Durchführungen für Sanitär und Heizung', 'Für Abwasser-, Wasser- und Heizungsrohre bohren wir durch Wände und Geschossdecken, auch mehrere Öffnungen übereinander für einen Strang.'],
+                ['Durchführungen für Sanitär und Heizung', 'Für Abwasser-, Wasser- und Heizungsrohre bohren wir durch Wände und Geschossdecken, auch mehrere Öffnungen übereinander für einen Strang. Das alte Bad entfernen wir vorher bei der [Entkernung](entkernung).'],
                 ['Bohrungen für Elektro und Hausanschluss', 'Kabelwege, Leerrohre und Anschlüsse für Strom, Wasser oder Glasfaser benötigen exakte Durchgänge in Außenwand oder Bodenplatte.'],
-                ['Bohren in Beton und Stahlbeton', 'Ob Betonwand, Stahlbetondecke oder Bodenplatte: Entscheidend sind Stärke, Bewehrung und Zugang. Diese Angaben helfen uns, Gerät und Aufbau richtig zu planen.'],
+                ['Bohren in Beton und Stahlbeton', 'Ob Betonwand, Stahlbetondecke oder Bodenplatte: Entscheidend sind Stärke, Bewehrung und Zugang. Soll statt einer Öffnung eine ganze Innenwand weg, übernehmen wir den [Innenabbruch](abbruch).'],
             ],
         },
         benefits: {
@@ -650,8 +651,8 @@ export default {
             intro: 'Tektalan-Platten verbinden Dämmung mit einer widerstandsfähigen Oberfläche. Sie werden für Wärme-, Brand- und Schallschutz vor allem dort eingesetzt, wo Decken sichtbar bleiben.',
             blocks: [
                 ['Deckendämmung in der Tiefgarage', 'Über Tiefgaragen liegen oft beheizte Räume. Wir montieren die Platten an der Unterseite der Betondecke und arbeiten um Stützen und Leitungen herum.'],
-                ['Dämmung von Kellerdecken', 'In Kellern von Wohn- und Gewerbebauten befestigen wir Dämmplatten unter der Decke. Lagerräume und Technikbereiche planen wir einzeln ein.'],
-                ['Wandmontage in Gewerbeflächen', 'Auch an Wänden in Technik-, Lager- und Nebenräumen montieren wir Tektalan-Platten nach den Vorgaben Ihrer Planung.'],
+                ['Dämmung von Kellerdecken', 'In Kellern von Wohn- und Gewerbebauten befestigen wir Dämmplatten unter der Decke. Fehlt noch ein Durchgang für Rohre, setzen wir vorab eine [Kernbohrung](kernbohrungen).'],
+                ['Wandmontage in Gewerbeflächen', 'Auch an Wänden in Technik-, Lager- und Nebenräumen montieren wir Tektalan-Platten nach den Vorgaben Ihrer Planung, meist [als Subunternehmer](bauunternehmen).'],
             ],
         },
         benefits: {
@@ -697,11 +698,11 @@ export default {
         },
         details: {
             h2: 'Leistungen der *Baustellenlogistik*',
-            intro: 'Unser Schwerpunkt ist die Organisation auf der Baustelle. Wir arbeiten für Bauunternehmen, die bei der Koordination Unterstützung brauchen.',
+            intro: 'Unser Schwerpunkt ist die Organisation auf der Baustelle. Wir arbeiten für [Bauunternehmen](bauunternehmen), die bei der Koordination Unterstützung brauchen.',
             blocks: [
                 ['Materialbedarf planen', 'Aus dem Bauzeitenplan leiten wir ab, welches Gewerk wann welches Material benötigt. So werden Bestellungen rechtzeitig ausgelöst.'],
                 ['Anlieferung und Lagerung koordinieren', 'Wir stimmen Termine mit Lieferanten ab, planen Abladestellen und weisen Lagerflächen auf der Baustelle zu.'],
-                ['Einsatzzeiten der Gewerke abstimmen', 'Wer arbeitet wann in welchem Bereich? Wir gleichen die Zeiten ab, damit sich Teams nicht gegenseitig blockieren.'],
+                ['Einsatzzeiten der Gewerke abstimmen', 'Wer arbeitet wann in welchem Bereich? Wir gleichen die Zeiten ab, damit sich Teams nicht gegenseitig blockieren. Auch [Rückbau](rueckbau) und [Baureinigung](baureinigung) planen wir so ein.'],
             ],
         },
         benefits: {
@@ -757,6 +758,7 @@ export default {
             { q: 'Welche Arbeiten übernehmen Sie als Subunternehmer?', a: 'Innenabbruch, Teilabbruch, Entkernung, selektiven Rückbau und Kernbohrungen in ganz Bayern. In München und im Umkreis von bis zu 50 km kommen Baureinigung, Bauendreinigung und laufende Reinigung dazu, außerdem Tektalan-Montage und Baustellenlogistik.' },
             { q: 'Können wir Sie nur für einen Bauabschnitt beauftragen?', a: 'Ja. Viele Einsätze sind klar abgegrenzt, etwa die Entkernung einer Etage oder die Endreinigung einzelner Einheiten. Den Umfang legen wir vorab gemeinsam fest.' },
             { q: 'Welche Angaben brauchen Sie für ein Angebot?', a: 'Standort, Art und Umfang der Arbeiten sowie den gewünschten Zeitraum. Pläne, Leistungsverzeichnis oder Fotos helfen uns, schneller ein genaues Angebot zu erstellen.' },
+            { q: 'Übernehmen Sie auch die Entsorgung?', a: 'Ja. Bei Abbruch, Entkernung und Rückbau trennen und entsorgen wir den Bauschutt. Im Angebot steht, welche Mengen und Materialien eingeplant sind.' },
             { q: 'Arbeiten Sie mit schwerem Gerät?', a: 'Nein. Wir arbeiten manuell und mit handgeführten Geräten. Das ist unsere Stärke bei Arbeiten im Gebäudeinneren, im Bestand und auf engem Raum.' },
         ],
     },

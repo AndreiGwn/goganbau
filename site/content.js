@@ -150,7 +150,7 @@ export default {
             short: 'Innenabbruch und Teilabbruch.',
             seoTitle: 'Innenabbruch München & Bayern – Abbruchfirma | GoganBau',
             description:
-                'Abbrucharbeiten in München und ganz Bayern: Innenabbruch, Teilabbruch und manueller Abbruch von Wänden und Mauerwerk – für Bau und Gewerbe.',
+                'Abbrucharbeiten in München und ganz Bayern: Innenabbruch, Teilabbruch und Abbruch von Wänden und Mauerwerk – mit Entsorgung, für Bau und Gewerbe.',
             points: ['Innenabbruch und Teilabbruch', 'Innenwände und Mauerwerk', 'Manuell, präzise, kontrolliert'],
             image: 'Abbrucharbeiten: Arbeiter bricht eine Betonwand mit handgeführtem Abbruchhammer ab',
             scope: [
@@ -160,13 +160,14 @@ export default {
                 'Abbruch von Trockenbauwänden und Vorwänden',
                 'Abbrucharbeiten in Wohnungen, Büros, Läden und Gewerbeflächen',
                 'Manuell und mit handgeführten Abbruchhämmern',
-                'Bauschutt sortiert, Flächen beräumt',
+                'Bauschutt sortiert und entsorgt, Flächen beräumt',
                 'Als Subunternehmer für Bauunternehmen und Generalunternehmer',
             ],
             faq: [
                 { q: 'Was kosten Abbrucharbeiten?', a: 'Die Kosten für Abbrucharbeiten hängen von Fläche, Material, Wandstärke und Zugang ab. Für ein Angebot brauchen wir Ort, Umfang und Zeitraum – gern mit Fotos oder Plänen per WhatsApp oder über das Anfrageformular.' },
                 { q: 'Arbeiten Sie mit Bagger oder schweren Maschinen?', a: 'Nein. Wir arbeiten manuell und mit handgeführten Geräten wie Abbruchhämmern. Das passt besonders für Innenabbruch und Teilabbruch in bestehenden Gebäuden, wo präzise gearbeitet werden muss.' },
                 { q: 'Übernehmen Sie Abbrucharbeiten als Subunternehmer?', a: 'Ja. Bauunternehmen und Generalunternehmer setzen uns als Subunternehmer (Nachunternehmer) für einzelne Bauabschnitte oder als zusätzliche Kapazität ein – in München und in ganz Bayern.' },
+                { q: 'Entsorgen Sie auch den Bauschutt?', a: 'Ja. Wir sortieren den Bauschutt, beräumen die Fläche und übernehmen die Entsorgung. Was dabei anfällt, klären wir vorab und nehmen es ins Angebot auf.' },
                 { q: 'Wie kurzfristig können Sie anfangen?', a: 'Wir sind rund um die Uhr erreichbar. Den Starttermin stimmen wir je nach Umfang direkt mit Ihnen ab.' },
             ],
         },
@@ -178,7 +179,7 @@ export default {
             seoTitle: 'Entkernung München – Entkernungsfirma | GoganBau',
             description:
                 'Entkernung in München und ganz Bayern: Rückbau von Trennwänden, Decken, Bodenbelägen, Fliesen und Estrich – als Vorbereitung für Sanierung und Umbau.',
-            points: ['Trennwände, Decken, Bodenbeläge', 'Fliesen, Estrich, Bäder, Küchen', 'Sauber getrennt und beräumt'],
+            points: ['Trennwände, Decken, Bodenbeläge', 'Fliesen, Estrich, Bäder, Küchen', 'Sauber getrennt und entsorgt'],
             image: 'Entkernung: Arbeiter entfernen Putz und Innenausbau bis auf das Mauerwerk',
             scope: [
                 'Rückbau von Trennwänden und Trockenbau',
@@ -186,13 +187,14 @@ export default {
                 'Entfernen von Bodenbelägen: Teppich, Parkett, Laminat, PVC',
                 'Fliesen abschlagen und Estrich entfernen',
                 'Rückbau von Bädern, Küchen und Sanitärobjekten',
-                'Ausbau von Türen, Zargen und Einbauten',
+                'Ausbau von Türen, Zargen und Einbauten, mit Entsorgung',
                 'Entkernung bis auf den Rohbau vor Kernsanierung oder Umbau',
                 'Für Wohnungen, Häuser, Büros und Gewerbeimmobilien',
             ],
             faq: [
                 { q: 'Was kostet eine Entkernung?', a: 'Das hängt von Fläche und Aufbau ab – etwa ob Estrich, Fliesen oder abgehängte Decken entfernt werden. Für ein Angebot brauchen wir Ort, Umfang und Zeitraum – gern mit Fotos oder Plänen per WhatsApp oder über das Anfrageformular.' },
                 { q: 'Was bedeutet „Entkernung bis auf den Rohbau“?', a: 'Alle nichttragenden Bauteile und der Innenausbau werden entfernt: Trennwände, Decken, Bodenbeläge, Fliesen, Estrich und Einbauten. Übrig bleibt der Rohbau, auf dem Kernsanierung oder Umbau aufbauen.' },
+                { q: 'Ist die Entsorgung bei der Entkernung dabei?', a: 'Ja, wir übernehmen sie. Holz, Metall, Gips und Bauschutt trennen wir schon beim Ausbau und entsorgen das Material anschließend.' },
                 { q: 'Entkernen Sie auch einzelne Wohnungen oder Etagen?', a: 'Ja. Wir entkernen einzelne Wohnungen, Etagen und Büroflächen ebenso wie ganze Gewerbeimmobilien – in München und in ganz Bayern.' },
                 { q: 'Was ist der Unterschied zwischen Entkernung und Rückbau?', a: 'Bei der Entkernung wird der gesamte Innenausbau entfernt, bis der Rohbau frei liegt. Beim selektiven Rückbau werden nur bestimmte Bauteile oder Abschnitte in fester Reihenfolge ausgebaut, zum Beispiel ein Mieterausbau.' },
             ],
@@ -213,15 +215,16 @@ export default {
                 'Rückbau von Mieterausbauten in Büro- und Gewerbeflächen',
                 'Rückbau von Trockenbau, Glastrennwänden und Innenausbau',
                 'Rückbau von Ladenflächen vor dem Mieterwechsel',
-                'Trennung von Holz, Metall, Gips und Bauschutt',
+                'Trennung und Entsorgung von Holz, Metall, Gips und Bauschutt',
                 'Beräumte, übergabefertige Flächen',
                 'Abgestimmt mit Bauleitung und Gewerken',
             ],
             faq: [
                 { q: 'Was ist selektiver Rückbau?', a: 'Beim selektiven Rückbau werden Bauteile Schritt für Schritt ausgebaut und die Materialien – etwa Holz, Metall, Gips und Bauschutt – direkt getrennt. So werden Flächen gezielt für Umbau oder Sanierung vorbereitet.' },
                 { q: 'Bauen Sie Mieterausbauten zurück?', a: 'Ja. Wir bauen Büro-, Laden- und Gewerbeflächen auf den vereinbarten Zustand zurück, zum Beispiel vor einem Mieterwechsel.' },
+                { q: 'Wer entsorgt das ausgebaute Material?', a: 'Das machen wir. Nach dem Ausbau entsorgen wir die getrennten Materialien, sodass Sie eine beräumte Fläche zurückbekommen.' },
                 { q: 'Was kostet ein Rückbau?', a: 'Das hängt von Fläche, Bauteilen und Materialien ab. Für ein Angebot brauchen wir Ort, Umfang und Zeitraum – gern mit Fotos oder Plänen per WhatsApp oder über das Anfrageformular.' },
-                { q: 'Ist Rückbau im laufenden Betrieb möglich?', a: 'Wir arbeiten abschnittsweise und mit handgeführten Geräten. Ob und zu welchen Zeiten das neben dem laufenden Betrieb passt, klären wir vorab mit Ihnen, der Bauleitung oder der Verwaltung.' },
+                { q: 'Ist Rückbau im laufenden Betrieb möglich?', a: 'Ja. Büros und Läden können geöffnet bleiben, während wir abschnittsweise und mit handgeführten Geräten arbeiten. Welche Bereiche wann an der Reihe sind, klären wir vorab mit Ihnen, der Bauleitung oder der Verwaltung.' },
             ],
         },
         kernbohrungen: {
@@ -246,6 +249,7 @@ export default {
             ],
             faq: [
                 { q: 'Was kostet eine Kernbohrung?', a: 'Der Preis hängt vor allem von Durchmesser, Bohrtiefe, Material und Anzahl der Bohrungen ab. Schicken Sie uns diese Angaben, gern mit Fotos – dann erhalten Sie ein Angebot.' },
+                { q: 'Kommen Sie auch für eine einzelne Kernbohrung?', a: 'Ja. Wir übernehmen auch kleine Aufträge, zum Beispiel eine einzelne Bohrung für Abluft, Klimaanlage oder ein Abwasserrohr.' },
                 { q: 'Wofür braucht man eine Kernbohrung?', a: 'Für saubere, runde Öffnungen in Beton und Stahlbeton – etwa für Lüftungs- und Klimaanlagen, Abwasser- und Heizungsrohre, Kabel oder Hausanschlüsse.' },
                 { q: 'Bohren Sie auch in Decken und Bodenplatten?', a: 'Ja. Wir führen Kernbohrungen in Wänden, Decken und Böden aus – in München und in ganz Bayern.' },
                 { q: 'Welche Angaben brauchen Sie für eine Kernbohrung?', a: 'Durchmesser, Bohrtiefe, Material, Anzahl und Lage der Bohrungen sowie Informationen zum Zugang. Ein Foto oder ein Plan mit markierten Positionen hilft zusätzlich.' },
@@ -274,6 +278,7 @@ export default {
             faq: [
                 { q: 'Was gehört zur Unterhaltsreinigung?', a: 'Die laufende Reinigung nach festem Plan: Böden, Oberflächen, Sanitär, Teeküchen und Abfall. Umfang und Rhythmus legen wir gemeinsam mit Ihnen fest.' },
                 { q: 'Was kostet eine Unterhaltsreinigung?', a: 'Das hängt von Fläche, Art der Räume und Reinigungsrhythmus ab. Nennen Sie uns Fläche, Häufigkeit und Wunschzeiten – dann erhalten Sie ein Angebot.' },
+                { q: 'Müssen wir Reinigungsmittel und Geräte stellen?', a: 'Nein. Reinigungsmittel, Geräte und Maschinen bringen wir mit.' },
                 { q: 'Wo bieten Sie Unterhaltsreinigung an?', a: 'In München und im Umkreis von bis zu 50 km – zum Beispiel in Garching, Unterschleißheim, Ismaning, Germering, Dachau, Freising und Erding.' },
                 { q: 'Können wir unsere Reinigungsfirma wechseln?', a: 'Ja. Wenn Sie mit Ihrer bisherigen Reinigungsfirma unzufrieden sind, besprechen wir Umfang, Reinigungsplan und Startdatum mit Ihnen und übernehmen die Unterhaltsreinigung mit einem festen Ansprechpartner.' },
             ],
@@ -301,6 +306,7 @@ export default {
             faq: [
                 { q: 'Reinigen Sie Büros auch abends?', a: 'Ja. Die Zeiten richten sich nach Ihrem Betrieb – auf Wunsch nach Feierabend, damit Ihr Team ungestört arbeiten kann.' },
                 { q: 'Wie oft sollte ein Büro gereinigt werden?', a: 'Das hängt von Größe und Nutzung ab. Viele Büros lassen täglich oder mehrmals pro Woche reinigen, kleinere Büros oft wöchentlich. Den Rhythmus stimmen wir mit Ihnen ab.' },
+                { q: 'Bringen Sie Staubsauger und Putzmittel mit?', a: 'Ja. Ihr Büro muss nichts anschaffen: Staubsauger, Reinigungsmittel und weiteres Zubehör haben wir dabei.' },
                 { q: 'Was kostet Büroreinigung?', a: 'Das hängt von Bürofläche, Anzahl der Räume und Reinigungsrhythmus ab. Nennen Sie uns diese Angaben – dann erhalten Sie ein Angebot.' },
                 { q: 'Gehören Teeküche und Sanitärräume zur Büroreinigung?', a: 'Ja. Teeküchen, Sozialräume und Sanitärbereiche gehören bei uns zur Büroreinigung dazu – genauso wie Arbeitsplätze, Besprechungsräume und der Empfang.' },
             ],
@@ -328,6 +334,7 @@ export default {
             faq: [
                 { q: 'Was ist der Unterschied zwischen Grundreinigung und Unterhaltsreinigung?', a: 'Die Unterhaltsreinigung hält Räume regelmäßig sauber. Die Grundreinigung ist eine einmalige, gründliche Intensivreinigung – etwa wenn sich Schmutz festgesetzt hat, vor einem Mieterwechsel oder bevor eine regelmäßige Reinigung startet.' },
                 { q: 'Machen Sie Grundreinigung vor dem Mieterwechsel?', a: 'Ja. Wir reinigen Büros, Praxen und Gewerbeflächen gründlich, damit sie sauber übergeben werden können.' },
+                { q: 'Haben Sie eigene Reinigungsmaschinen?', a: 'Ja. Für größere Hartböden bringen wir eigene Maschinen mit, zum Beispiel Scheuersaug- oder Einscheibenmaschine, dazu die passenden Reinigungsmittel.' },
                 { q: 'Was kostet eine Grundreinigung?', a: 'Das hängt von Fläche, Bodenbelag und Verschmutzung ab. Schicken Sie uns Fläche und gern ein paar Fotos – dann erhalten Sie ein Angebot.' },
                 { q: 'Wann ist eine Grundreinigung sinnvoll?', a: 'Zum Beispiel nach dem Auszug, vor der Neuvermietung, nach längerem Leerstand, nach Handwerkerarbeiten oder einmal im Jahr als Frühjahrsputz für Büro, Praxis und Gewerbe.' },
             ],
@@ -355,6 +362,7 @@ export default {
             faq: [
                 { q: 'Arbeiten Sie für Hausverwaltungen und WEGs?', a: 'Ja. Wir übernehmen die Treppenhausreinigung für Hausverwaltungen, Eigentümergemeinschaften und Vermieter – nach festem Plan, mit einem festen Ansprechpartner.' },
                 { q: 'Wie oft wird das Treppenhaus gereinigt?', a: 'Üblich ist wöchentlich oder alle 14 Tage. Den Rhythmus legen wir gemeinsam mit Ihnen fest.' },
+                { q: 'Muss die Hausverwaltung Putzmittel bereitstellen?', a: 'Nein. Alles, was wir für das Treppenhaus brauchen, bringen wir zu jedem Termin mit.' },
                 { q: 'Was kostet eine Treppenhausreinigung?', a: 'Der Preis richtet sich nach Anzahl der Etagen, Größe des Treppenhauses und Reinigungsrhythmus. Nennen Sie uns diese Angaben – dann erhalten Sie ein Angebot.' },
                 { q: 'Reinigen Sie auch Aufzug und Kellerabgänge?', a: 'Ja, nach Absprache gehören Aufzugskabine, Kellerabgänge und Gemeinschaftsräume mit zum Reinigungsplan.' },
             ],
@@ -463,6 +471,7 @@ export default {
             faq: [
                 { q: 'Wann reinigen Sie die Praxis?', a: 'Außerhalb Ihrer Sprechzeiten, zum Beispiel abends nach Praxisschluss – so, wie es zu Ihrem Ablauf passt.' },
                 { q: 'Welche Praxen reinigen Sie?', a: 'Arztpraxen, Zahnarztpraxen sowie Physiotherapie- und Therapiepraxen in München und im Umkreis von bis zu 50 km.' },
+                { q: 'Wer stellt Reinigungsmittel und Geräte?', a: 'Wir bringen beides mit. Gibt Ihr Hygieneplan bestimmte Mittel vor, stimmen wir das vor dem Start mit Ihnen ab.' },
                 { q: 'Was kostet eine Praxisreinigung?', a: 'Das hängt von Praxisgröße, Anzahl der Räume und Reinigungsrhythmus ab. Nennen Sie uns diese Angaben – dann erhalten Sie ein Angebot.' },
                 { q: 'Richten Sie sich nach unserem Hygieneplan?', a: 'Ja. Umfang und Abläufe der Praxisreinigung stimmen wir mit Ihnen ab und richten uns dabei nach Ihren Vorgaben, zum Beispiel aus Ihrem Hygieneplan.' },
             ],
