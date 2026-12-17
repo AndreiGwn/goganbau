@@ -103,6 +103,9 @@ export function initInquiryForms() {
     document.querySelectorAll('form[data-inquiry-form]').forEach((form) => {
         const option = preselect && form.querySelector(`option[data-key="${CSS.escape(preselect)}"]`);
         if (option) option.selected = true;
+        // Town pages also pass the place: /?leistung=<key>&ort=<town>#anfrage
+        const place = new URLSearchParams(location.search).get('ort');
+        if (place) form.elements.place.value = place.slice(0, 120);
 
         form.querySelector('[data-send-whatsapp]').addEventListener('click', () => {
             clearErrors(form);

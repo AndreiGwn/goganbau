@@ -216,3 +216,10 @@
 :is(h1, h2):has(.hl) {
     line-height: 1.3;
 }
+
+/* Long highlighted words only break ("Grund-/reinigung") on phones; elsewhere they fit on one line. */
+@media (width >= 40rem) {
+    .hl {
+        hyphens: none;
+    }
+}

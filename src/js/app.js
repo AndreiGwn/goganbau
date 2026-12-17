@@ -5,6 +5,7 @@ import '@fontsource/jetbrains-mono/500.css';
 
 import { initNav, initReveal, initCompare, initHeroVideo } from './ui.js';
 import { initInquiryForms } from './inquiry.js';
+import { initQuote } from './quote.js';
 
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 if (!reducedMotion) document.documentElement.classList.add('js-motion');
@@ -14,4 +15,5 @@ initReveal();
 initCompare();
 initHeroVideo();
 initInquiryForms();
+initQuote();
 

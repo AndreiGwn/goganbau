@@ -6,6 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import gb from './content.js';
 import landing from './landing.js';
+import places from './places.js';
 
 const esc = (value) =>
     String(value).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -145,7 +146,8 @@ function footer({ url }) {
     <div class="border-t border-white/15">
         <div class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 font-mono text-xs tracking-wider text-white/60 uppercase sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
             <span>© ${gb.founded}–${new Date().getFullYear()} ${esc(gb.name)}</span>
-            <span class="flex gap-6">
+            <span class="flex flex-wrap gap-x-6">
+                <a href="${url('standorte/')}" class="inline-block py-2 hover:text-white">Einsatzgebiet</a>
                 <a href="${url('impressum/')}" class="inline-block py-2 hover:text-white">Impressum</a>
                 <a href="${url('datenschutz/')}" class="inline-block py-2 hover:text-white">Datenschutz</a>
             </span>
@@ -335,10 +337,30 @@ const faqData = (faq) =>
         mainEntity: faq.map(({ q, a }) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
     });
 
+// crumbs: [[name, path below the site root], …]; the last one is the page itself.
+const breadcrumbData = (crumbs) =>
+    jsonLd({
+        '@context': 'https://schema.org',
+        '@type': 'BreadcrumbList',
+        itemListElement: crumbs.map(([name, path], i) => ({ '@type': 'ListItem', position: i + 1, name, item: `${gb.siteUrl}/${path}` })),
+    });
+// The same trail as visible links above the h1.
+const breadcrumbs = ({ url }, crumbs) => `<nav aria-label="Brotkrumen">
+                <ol class="flex flex-wrap items-center gap-x-2 text-sm text-mist">
+                    ${each(crumbs, ([name, path], i) => {
+                        const sep = i ? icon.chevronRight('size-3.5') : '';
+                        return i < crumbs.length - 1
+                            ? `<li class="flex items-center gap-2">${sep} <a href="${url(path)}" class="inline-block py-2 hover:text-brand">${esc(name)}</a></li>`
+                            : `<li class="flex items-center gap-2 text-ink" aria-current="page">${sep} ${esc(name)}</li>`;
+                    })}
+                </ol>
+            </nav>`;
+const serviceCrumbs = (key, s) => [['Startseite', ''], ['Leistungen', 'leistungen/'], [s.title, `leistungen/${key}/`]];
+const provider = { '@type': 'LocalBusiness', '@id': `${gb.siteUrl}/#firma`, name: gb.name, url: `${gb.siteUrl}/`, telephone: gb.contact.phone.replace(/\s/g, '') };
+
 // Service page for Google: what is offered, by whom and where, plus its place in the site (Startseite › Leistungen › …).
 const serviceData = (key, s) => {
     const page = `${gb.siteUrl}/leistungen/${key}/`;
-    const crumbs = [['Startseite', `${gb.siteUrl}/`], ['Leistungen', `${gb.siteUrl}/leistungen/`], [s.title, page]];
     return (
         jsonLd({
             '@context': 'https://schema.org',
@@ -349,13 +371,8 @@ const serviceData = (key, s) => {
             url: page,
             image: `${gb.siteUrl}/images/leistungen/${key}.jpg`,
             areaServed: s.area === 'ganz Bayern' ? { '@type': 'State', name: 'Bayern' } : { '@type': 'City', name: 'München' },
-            provider: { '@type': 'LocalBusiness', '@id': `${gb.siteUrl}/#firma`, name: gb.name, url: `${gb.siteUrl}/`, telephone: gb.contact.phone.replace(/\s/g, '') },
-        }) +
-        jsonLd({
-            '@context': 'https://schema.org',
-            '@type': 'BreadcrumbList',
-            itemListElement: crumbs.map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })),
-        })
+            provider,
+        }) + breadcrumbData(serviceCrumbs(key, s))
     );
 };
 
@@ -493,19 +510,37 @@ function problemsSection({ heading, intro, points, photo }) {
 
 const checkBadge = '<span class="grid size-7 shrink-0 place-items-center rounded-full bg-signal text-white"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3"><path d="m5 12 5 5L20 7"/></svg></span>';
 
-// Our answer to problemsSection: one card per problem, in the same order.
-function solutionSection({ h2, text, points }) {
-    return `<section id="loesung" class="bg-white py-16 lg:py-24">
+const crossBadge = '<span class="grid size-7 shrink-0 place-items-center rounded-full bg-red-100 text-red-700"><svg viewBox="0 0 24 24" class="size-4" fill="none" stroke="currentColor" stroke-width="3"><path d="M6 6l12 12M18 6 6 18"/></svg></span>';
+
+// "Das Problem" next to "Die Lösung": the points answer each other 1:1, so each pair sits in one card
+// (side by side on large screens, stacked on phones).
+function problemSolutionSection({ problem, solution }) {
+    const heading = (h2, text) => `<div data-reveal>
+                    <h2 class="font-display text-3xl font-bold tracking-tight text-ink lg:text-4xl">${mark(h2)}</h2>
+                    <p class="mt-4 text-lg text-slate-600">${esc(text)}</p>
+                </div>`;
+    return `<section id="probleme" class="bg-slate-50 py-16 lg:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div data-reveal class="mx-auto max-w-3xl text-center">
-                <h2 class="section-title">${mark(h2)}</h2>
-                <p class="mt-5 text-lg text-slate-600">${esc(text)}</p>
+            <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+                ${heading(problem.h2, problem.intro)}
+                ${heading(solution.h2, solution.text)}
             </div>
-            <ul class="mt-12 grid gap-5 md:grid-cols-3">
-                ${each(points, ([title, body], i) => `<li data-reveal style="--reveal-delay: ${i * 100}ms" class="rounded-xl bg-brand p-6 text-white sm:p-8">
-                    ${checkBadge}
-                    <h3 class="mt-5 font-display text-xl font-bold">${esc(title)}</h3>
-                    <p class="mt-2 text-white/80">${esc(body)}</p>
+            <ul class="mt-12 space-y-5">
+                ${each(problem.points, ([title, text], i) => `<li data-reveal class="grid overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-2">
+                    <div class="flex gap-4 p-6 sm:p-8">
+                        ${crossBadge}
+                        <div>
+                            <h3 class="font-display text-xl font-bold text-ink">${esc(title)}</h3>
+                            <p class="mt-2 text-slate-600">${esc(text)}</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 bg-brand p-6 text-white sm:p-8">
+                        ${checkBadge}
+                        <div>
+                            <h3 class="font-display text-xl font-bold">${esc(solution.points[i][0])}</h3>
+                            <p class="mt-2 text-white/80">${esc(solution.points[i][1])}</p>
+                        </div>
+                    </div>
                 </li>`)}
             </ul>
         </div>
@@ -552,29 +587,64 @@ function faqSection(faq, subtitle) {
     </section>`;
 }
 
-// ctaHref: where "Jetzt anfragen" goes (the form, preselected on service pages).
-function stepsSection(ctaHref, { h2, items } = { h2: 'In drei Schritten zum *Auftrag*', items: gb.steps }) {
-    return `<section id="ablauf" class="scroll-mt-16 bg-white py-16 lg:py-24">
-        <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-            <div data-reveal class="mx-auto max-w-3xl text-center">
+// ctaHref: where "Jetzt anfragen" goes (the form, preselected on service pages). photo: [src, alt], optional.
+function stepsSection(ctaHref, { h2, items } = { h2: 'In drei Schritten zum *Auftrag*', items: gb.steps }, photo) {
+    return `<section id="ablauf" class="scroll-mt-16 bg-slate-50 py-16 lg:py-24">
+        <div class="mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8">
+            <div data-reveal>
                 <h2 class="section-title">${mark(h2)}</h2>
+                ${photo ? `<img src="${photo[0]}" alt="${esc(photo[1])}" width="900" height="563" loading="lazy" class="mt-8 aspect-[16/10] w-full rounded-2xl object-cover shadow-xl">` : ''}
+                <div class="mt-8 flex flex-col gap-3 sm:flex-row">
+                    <a href="${ctaHref}" class="btn-primary">Jetzt anfragen ${icon.arrow()}</a>
+                    <a href="${gb.contact.phoneHref}" class="btn-ghost"><span class="live-dot"></span> 24/7 ${esc(gb.contact.phone)}<span class="sr-only"> anrufen</span></a>
+                </div>
             </div>
-            <!-- Timeline: one line in the middle (left on phones), cards alternate sides. -->
-            <ol class="relative mt-14 space-y-10 before:absolute before:inset-y-0 before:left-4 before:w-0.5 before:bg-signal/40 md:before:left-1/2 md:before:-translate-x-1/2">
-                ${each(items, ([title, text], i) => `<li data-reveal style="--reveal-delay: ${i * 100}ms" class="relative pl-14 md:grid md:grid-cols-2 md:gap-16 md:pl-0">
-                    <span class="absolute top-4 left-0 grid size-9 place-items-center rounded-lg bg-signal font-display font-bold text-white shadow md:left-1/2 md:-translate-x-1/2">${i + 1}</span>
-                    <div class="rounded-xl bg-slate-100 p-6 ${i % 2 ? 'md:col-start-1 md:text-right' : 'md:col-start-2'}">
+            <ol>
+                ${each(items, ([title, text], i) => `<li data-reveal style="--reveal-delay: ${i * 100}ms" class="relative pb-5 pl-14 last:pb-0 ${i < items.length - 1 ? 'before:absolute before:top-9 before:-bottom-4 before:left-[1.0625rem] before:w-0.5 before:bg-signal/40' : ''}">
+                    <span class="absolute top-4 left-0 grid size-9 place-items-center rounded-full bg-signal font-display font-bold text-white shadow">${i + 1}</span>
+                    <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                         <h3 class="font-display text-xl font-bold text-ink">${esc(title)}</h3>
                         <p class="mt-2 text-slate-600">${esc(text)}</p>
                     </div>
                 </li>`)}
             </ol>
-            <div data-reveal class="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
-                <a href="${ctaHref}" class="btn-primary">Jetzt anfragen ${icon.arrow()}</a>
-                <a href="${gb.contact.phoneHref}" class="btn-ghost"><span class="live-dot"></span> 24/7 ${esc(gb.contact.phone)}<span class="sr-only"> anrufen</span></a>
-            </div>
         </div>
     </section>`;
+}
+
+// The two steps before the inquiry form: kind of work, then the service. Works without JavaScript as a plain
+// form (/?leistung=<key>#anfrage); src/js/quote.js narrows the list to the chosen kind.
+const quoteKinds = [
+    ['regelmaessig', 'Regelmäßige Reinigung', 'Büro, Praxis, Treppenhaus', ['unterhaltsreinigung', 'bueroreinigung', 'treppenhausreinigung', 'praxisreinigung', 'gebaeudereinigung']],
+    ['einmalig', 'Einmalige Reinigung', 'Grund- und Baureinigung', ['grundreinigung', 'baureinigung', 'bauendreinigung']],
+    ['abbruch', 'Abbruch & Rückbau', 'Entkernung, Kernbohrungen', ['abbruch', 'entkernung', 'rueckbau', 'kernbohrungen']],
+    ['montage', 'Montage & Logistik', 'Für Bauunternehmen', ['tektalan', 'logistik']],
+];
+function quoteStarter({ url }, place = '') {
+    return `<form action="${url()}#anfrage" method="get" data-quote class="rounded-2xl border border-slate-200 bg-white p-5 text-left shadow-xl sm:p-8">
+        <h2 class="font-display text-2xl font-bold text-ink">In 2 Schritten zur Angebotsanfrage</h2>
+        <div class="mt-6 grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <fieldset class="lg:col-span-7">
+                <legend class="font-display font-semibold text-ink">1. Was brauchen Sie?</legend>
+                <div class="mt-3 grid gap-3 sm:grid-cols-2">
+                    ${each(quoteKinds, ([id, title, text, keys]) => `<label class="flex cursor-pointer items-center gap-3 rounded-xl border border-slate-300 p-4 transition hover:border-brand has-checked:border-brand has-checked:bg-brand/5 has-focus-visible:ring-2 has-focus-visible:ring-brand">
+                        <input type="radio" name="art" value="${id}" data-keys="${keys.join(' ')}" class="size-4 shrink-0 accent-brand">
+                        <span><span class="block font-display font-semibold text-ink">${esc(title)}</span><span class="block text-sm text-slate-600">${esc(text)}</span></span>
+                    </label>`)}
+                </div>
+            </fieldset>
+            <div class="lg:col-span-5">
+                <label for="q-service" class="font-display font-semibold text-ink">2. Welche Leistung?</label>
+                <select id="q-service" name="leistung" class="field mt-3">
+                    <option value="">Noch offen</option>
+                    ${each(quoteKinds, ([, title, , keys]) => `<optgroup label="${esc(title)}">${each(keys, (k) => `<option value="${k}">${esc(gb.services[k].title)}</option>`)}</optgroup>`)}
+                </select>
+                ${place ? `<input type="hidden" name="ort" value="${esc(place)}">` : ''}
+                <button type="submit" class="btn-primary mt-4 w-full">Weiter zur Anfrage ${icon.arrow()}</button>
+                <p class="mt-3 text-center text-sm text-mist">Kostenloses Angebot · Seit ${gb.founded} in München</p>
+            </div>
+        </div>
+    </form>`;
 }
 
 /* ---------------------------------------------------------------- pages */
@@ -637,6 +707,7 @@ function homePage(ctx, projects, photos, personPhoto) {
                 </div>
             </div>
         </div>
+        <div class="mx-auto mt-14 max-w-7xl px-4 sm:px-6 lg:px-8">${quoteStarter(ctx)}</div>
         <dl class="mx-auto mt-16 grid max-w-7xl grid-cols-2 gap-px overflow-hidden rounded-xl border border-slate-200 bg-slate-200 sm:mx-6 lg:mx-auto lg:grid-cols-4">
             ${each(gb.facts, ([value, label]) => `<div class="bg-white px-4 py-5 sm:px-6">
                 <dt class="font-display text-lg font-bold text-brand sm:text-xl">${esc(value)}</dt>
@@ -895,6 +966,12 @@ function leistungenPage(ctx, photos) {
     });
 }
 
+// Own before/after photos (gb.galleryBeforeAfter) shown on a service page.
+const beforeAfterShots = {
+    grundreinigung: ['vn-duschwanne', 'vn-duschglas', 'vn-armatur', 'vn-kochfeld'],
+    treppenhausreinigung: ['vn-treppe'],
+};
+
 // Services that fit together on a job (shown under "Weitere Leistungen").
 const related = {
     abbruch: ['entkernung', 'rueckbau', 'kernbohrungen', 'baureinigung'],
@@ -918,16 +995,13 @@ function servicePage(ctx, key, projects, photo) {
     const { url } = ctx;
     const s = gb.services[key];
     const t = landing[key];
-    // Second photo for the problems section: the staircase job photo only on its own page, otherwise another service of the same group.
+    // Photo next to the steps: the staircase job photo only on its own page, otherwise another service of the same group.
     const other = services.find(([k, o]) => k !== key && o.group === s.group)[0];
-    const problems = {
-        heading: mark(t.problem.h2),
-        intro: t.problem.intro,
-        points: t.problem.points,
-        photo: key === 'treppenhausreinigung'
-            ? [url('images/arbeiten/treppenhaus.jpg'), 'GoganBau bei der Treppenhausreinigung in einer Wohnanlage']
-            : [url(`images/leistungen/${other}.jpg`), `GoganBau – ${gb.services[other].title}`],
-    };
+    const stepsPhoto = key === 'treppenhausreinigung'
+        ? [url('images/arbeiten/treppenhaus.jpg'), 'GoganBau bei der Treppenhausreinigung in einer Wohnanlage']
+        : [url(`images/leistungen/${other}.jpg`), `GoganBau – ${gb.services[other].title}`];
+    const zones = t.details.photos;
+    const ownShots = gb.galleryBeforeAfter.filter(([file]) => beforeAfterShots[key]?.includes(file));
     return layout(ctx, {
         title: s.seoTitle,
         description: s.description,
@@ -936,13 +1010,7 @@ function servicePage(ctx, key, projects, photo) {
         body: `
     <section class="bg-white pt-24 pb-16 lg:pt-32 lg:pb-20">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <nav aria-label="Brotkrumen">
-                <ol class="flex flex-wrap items-center gap-x-2 text-sm text-mist">
-                    <li><a href="${url()}" class="inline-block py-2 hover:text-brand">Startseite</a></li>
-                    <li class="flex items-center gap-2">${icon.chevronRight('size-3.5')} <a href="${url('leistungen/')}" class="inline-block py-2 hover:text-brand">Leistungen</a></li>
-                    <li class="flex items-center gap-2 text-ink" aria-current="page">${icon.chevronRight('size-3.5')} ${esc(s.title)}</li>
-                </ol>
-            </nav>
+            ${breadcrumbs(ctx, serviceCrumbs(key, s))}
             <div class="mx-auto mt-6 max-w-4xl text-center">
                 <h1 class="font-display text-[2rem] leading-[1.15] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">${mark(t.h1)}</h1>
                 <p class="mx-auto mt-6 max-w-3xl text-lg text-slate-600">${esc(t.lead)}</p>
@@ -971,9 +1039,7 @@ function servicePage(ctx, key, projects, photo) {
         </div>
     </section>
 
-    ${problemsSection(problems)}
-
-    ${solutionSection(t.solution)}
+    ${problemSolutionSection(t)}
 
     <!-- Details: intro, one h3 block per topic, then the scope at a glance as grey tiles. -->
     <section id="details" class="bg-white py-16 lg:py-24">
@@ -982,12 +1048,24 @@ function servicePage(ctx, key, projects, photo) {
                 <h2 class="section-title">${mark(t.details.h2)}</h2>
                 <p class="mt-5 text-lg text-slate-600">${rich(t.details.intro, url)}</p>
             </div>
-            <div class="mt-12 grid gap-x-14 gap-y-10 ${t.details.blocks.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}">
+            ${
+                zones
+                    ? `<div class="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                ${each(t.details.blocks, ([title, text], i) => `<div data-reveal style="--reveal-delay: ${i * 80}ms" class="flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+                    <img src="${url(`images/${zones[i][0]}.jpg`)}" alt="${esc(zones[i][1])}" width="640" height="480" loading="lazy" class="aspect-[4/3] w-full object-cover">
+                    <div class="p-6">
+                        <h3 class="font-display text-lg leading-snug font-bold hyphens-auto text-ink">${esc(title)}</h3>
+                        <p class="mt-3 text-slate-600">${rich(text, url)}</p>
+                    </div>
+                </div>`)}
+            </div>`
+                    : `<div class="mt-12 grid gap-x-14 gap-y-10 ${t.details.blocks.length === 3 ? 'md:grid-cols-3' : 'md:grid-cols-2'}">
                 ${each(t.details.blocks, ([title, text]) => `<div data-reveal class="border-l-2 border-signal pl-6">
                     <h3 class="font-display text-xl font-bold text-ink">${esc(title)}</h3>
                     <p class="mt-3 text-slate-600">${rich(text, url)}</p>
                 </div>`)}
-            </div>
+            </div>`
+            }
             <h3 class="mt-16 text-center font-display text-2xl font-bold text-ink">Leistungsumfang im Überblick</h3>
             <ul class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
                 ${each(s.scope, (item, i) => `<li data-reveal style="--reveal-delay: ${(i % 4) * 80}ms" class="flex items-center gap-3 rounded-xl bg-slate-100 p-5">
@@ -1005,11 +1083,30 @@ function servicePage(ctx, key, projects, photo) {
         </div>
     </section>
 
+    ${
+        ownShots.length
+            ? `<section class="bg-white pb-16 lg:pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-center">Vorher / ${hl('Nachher', 'Nachher')}</h2>
+            <p class="mt-4 text-center text-lg text-slate-600">Fotos aus unseren eigenen Einsätzen.</p>
+            <ul class="mx-auto mt-10 grid gap-5 ${ownShots.length > 1 ? 'grid-cols-2 lg:grid-cols-4' : 'max-w-xl'}">
+                ${each(ownShots, ([file, caption]) => `<li>
+                    <figure>
+                        <img src="${url(`images/arbeiten/${file}.jpg`)}" alt="Vorher und nachher: ${esc(caption)} – GoganBau" width="900" height="900" loading="lazy" class="aspect-square w-full rounded-xl bg-slate-100 object-contain">
+                        <figcaption class="mt-2 text-sm text-slate-600">${esc(caption)}</figcaption>
+                    </figure>
+                </li>`)}
+            </ul>
+        </div>
+    </section>`
+            : ''
+    }
+
     ${benefitsSection(t.benefits)}
 
     ${reviewsSection()}
 
-    ${stepsSection(url(`?leistung=${key}#anfrage`), t.steps)}
+    ${stepsSection(url(`?leistung=${key}#anfrage`), t.steps, stepsPhoto)}
 
     ${faqSection(s.faq, `${s.title}: unsere Antworten auf Ihre Fragen`)}
 
@@ -1095,14 +1192,7 @@ function b2bPage(ctx) {
         </div>
     </section>
 
-    ${problemsSection({
-        heading: mark(landing.b2b.problem.h2),
-        intro: landing.b2b.problem.intro,
-        points: landing.b2b.problem.points,
-        photo: [url('images/leistungen/entkernung.jpg'), gb.services.entkernung.image],
-    })}
-
-    ${solutionSection(landing.b2b.solution)}
+    ${problemSolutionSection(landing.b2b)}
 
     <section class="border-t border-slate-200 bg-paper py-16 lg:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -1152,6 +1242,99 @@ function b2bPage(ctx) {
     </section>
 
     ${faqSection(landing.b2b.faq, 'Zusammenarbeit als Subunternehmer')}`,
+    });
+}
+
+// "Einsatzgebiet" (/standorte/): where we work, with the towns that have their own page.
+function placesPage(ctx) {
+    const { url } = ctx;
+    const crumbs = [['Startseite', ''], ['Einsatzgebiet', 'standorte/']];
+    return layout(ctx, {
+        title: 'Einsatzgebiet: München, Umland und Bayern | GoganBau',
+        description: 'Wo GoganBau arbeitet: Gebäudereinigung in München und im Umkreis von 50 km, Abbruch, Entkernung, Rückbau und Kernbohrungen in ganz Bayern.',
+        head: breadcrumbData(crumbs),
+        body: `
+    <section class="bg-white pt-24 pb-16 lg:pt-32 lg:pb-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            ${breadcrumbs(ctx, crumbs)}
+            <div class="mt-6 max-w-3xl">
+                <h1 class="section-title">Unser ${hl('Einsatzgebiet', 'Einsatzgebiet')} in München und Bayern</h1>
+                <p class="mt-5 text-lg text-slate-600">Reinigungen übernehmen wir in München und im Umkreis von 50 km. Für Abbruch, Entkernung, Rückbau und Kernbohrungen sind wir in ganz Bayern im Einsatz.</p>
+            </div>
+            <h2 class="mt-14 font-display text-2xl font-bold text-ink">Gemeinden im Münchner Umland</h2>
+            <ul class="mt-6 grid gap-5 md:grid-cols-3">
+                ${each(Object.entries(places), ([key, p]) => `<li class="group relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand">
+                    <a href="${url(`standorte/${key}/`)}" class="font-display text-xl font-bold text-ink group-hover:text-brand after:absolute after:inset-0">Gebäudereinigung ${esc(p.name)}</a>
+                    <span class="mt-3 text-slate-600">${esc(p.lead)}</span>
+                </li>`)}
+            </ul>
+            <div class="mt-14 grid gap-5 lg:grid-cols-2">
+                ${each([['Reinigung', 'München und Umkreis bis 50 km'], ['Abbruch & Rückbau', 'ganz Bayern']], ([title, area]) => `<div class="rounded-2xl bg-slate-100 p-6 sm:p-8">
+                    <h2 class="font-display text-2xl font-bold text-ink">${esc(title)}: ${esc(area)}</h2>
+                    <p class="mt-4 text-slate-600">Zum Beispiel: ${esc(gb.areaPlaces[area].join(', '))}.</p>
+                    ${gb.areaDistricts[area]?.length ? `<p class="mt-3 text-slate-600">Münchner Stadtteile: ${esc(gb.areaDistricts[area].join(', '))}.</p>` : ''}
+                </div>`)}
+            </div>
+            <div class="mt-14">${quoteStarter(ctx)}</div>
+        </div>
+    </section>`,
+    });
+}
+
+// One town (/standorte/<key>/), texts from places.js.
+function placePage(ctx, key) {
+    const { url } = ctx;
+    const p = places[key];
+    const crumbs = [['Startseite', ''], ['Einsatzgebiet', 'standorte/'], [p.name, `standorte/${key}/`]];
+    return layout(ctx, {
+        title: p.seoTitle,
+        description: p.description,
+        head:
+            jsonLd({
+                '@context': 'https://schema.org',
+                '@type': 'Service',
+                name: `Gebäudereinigung ${p.name}`,
+                serviceType: 'Gebäudereinigung',
+                description: p.description,
+                url: `${gb.siteUrl}/standorte/${key}/`,
+                areaServed: { '@type': 'City', name: p.name },
+                provider,
+            }) + breadcrumbData(crumbs) + faqData(p.faq),
+        body: `
+    <section class="bg-white pt-24 pb-16 lg:pt-32 lg:pb-20">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            ${breadcrumbs(ctx, crumbs)}
+            <div class="mx-auto mt-6 max-w-4xl text-center">
+                <h1 class="font-display text-[2rem] leading-[1.15] font-bold tracking-tight text-ink sm:text-5xl lg:text-6xl">${mark(p.h1)}</h1>
+                <p class="mx-auto mt-6 max-w-3xl text-lg text-slate-600">${esc(p.lead)}</p>
+            </div>
+            <div class="mt-12">${quoteStarter(ctx, p.name)}</div>
+        </div>
+    </section>
+
+    <section class="bg-slate-50 py-16 lg:py-24">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <h2 class="section-title text-center">${mark(p.h2)}</h2>
+            <div class="mt-12 grid gap-5 lg:grid-cols-3">
+                ${each(p.blocks, ([title, text]) => `<div data-reveal class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                    <h3 class="font-display text-xl font-bold text-ink">${esc(title)}</h3>
+                    <p class="mt-3 text-slate-600">${rich(text, url)}</p>
+                </div>`)}
+            </div>
+        </div>
+    </section>
+
+    ${faqSection(p.faq, `Reinigung und Abbruch in ${p.name}`)}
+
+    <section class="bg-white pb-16 lg:pb-24">
+        <div class="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8">
+            <h2 class="font-display text-2xl font-bold text-ink">Alle Leistungen in ${esc(p.name)}</h2>
+            <ul class="mt-6 flex flex-wrap justify-center gap-3">
+                ${each(services, ([k, s]) => `<li><a href="${url(`leistungen/${k}/`)}" class="inline-flex rounded-full border border-slate-300 px-4 py-2 text-ink hover:border-brand hover:text-brand">${esc(s.title)}</a></li>`)}
+            </ul>
+            <p class="mt-8 text-slate-600">Auch in der Nähe: ${Object.entries(places).filter(([k]) => k !== key).map(([k, o]) => `<a href="${url(`standorte/${k}/`)}" class="inline-block py-1 font-medium text-brand underline underline-offset-2 hover:text-signal-deep">${esc(o.name)}</a>`).join(' und ')}</p>
+        </div>
+    </section>`,
     });
 }
 
@@ -1257,6 +1440,8 @@ export function renderPages({ base, publicDir }) {
         })),
         { file: 'leistungen/index.html', html: leistungenPage(context('leistungen', 'leistungen/'), photos) },
         { file: 'bauunternehmen/index.html', html: b2bPage(context('b2b', 'bauunternehmen/')) },
+        { file: 'standorte/index.html', html: placesPage(context('places', 'standorte/')) },
+        ...Object.keys(places).map((key) => ({ file: `standorte/${key}/index.html`, html: placePage(context('place', `standorte/${key}/`), key) })),
         { file: 'impressum/index.html', html: impressum(context('legal', 'impressum/')) },
         { file: 'datenschutz/index.html', html: datenschutz(context('legal', 'datenschutz/')) },
         { file: '404.html', html: notFound(context('404', null)) },

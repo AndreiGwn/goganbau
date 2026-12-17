@@ -6,7 +6,7 @@
  * h1 / h2 texts: the part between *stars* gets the orange highlight box.
  * lead: intro under the h1 · problem.points / solution.points: [title, text], answering each other 1:1
  * details.blocks: [h3, text] · benefits.items: [icon, title, text] (icons: lineIcon in pages.js)
- * steps.items: [title, text]
+ * steps.items: [title, text] · details.photos: optional, one [file in public/images, alt text] per block
  * Links inside details texts: [link text](service key) or [link text](bauunternehmen).
  *
  * Write for this one service — repeated text across pages is bad for Google. Only state facts:
@@ -138,6 +138,12 @@ export default {
         },
         details: {
             h2: 'Leistungen unserer *Grundreinigung*',
+            photos: [
+                ['arbeiten/scheuersaugmaschine', 'Grundreinigung eines Steinbodens mit der Scheuersaugmaschine'],
+                ['arbeiten/bad-altbau', 'Gründlich gereinigtes Bad in einer Altbauwohnung'],
+                ['arbeiten/altbau-balkon', 'Reinigung einer Altbauwohnung mit Balkon'],
+                ['arbeiten/hauseingang-altbau', 'Reinigung eines gefliesten Altbau-Hauseingangs'],
+            ],
             intro: 'Die Grundreinigung ist eine Intensivreinigung. Sie geht dorthin, wo die [Unterhaltsreinigung](unterhaltsreinigung) aufhört, und bringt Büros, Praxen und Gewerbeflächen zurück in einen gepflegten Grundzustand.',
             blocks: [
                 ['Grundreinigung von Böden', 'Hartböden reinigen wir mit eigener Scheuersaug- oder Einscheibenmaschine und lösen so auch älteren Schmutz aus Struktur und Fugen. In Ecken und an Rändern arbeiten wir von Hand nach.'],
@@ -189,6 +195,12 @@ export default {
         },
         details: {
             h2: 'Leistungen der *Treppenhausreinigung*',
+            photos: [
+                ['arbeiten/treppenhaus-einfamilienhaus', 'Gereinigte Holztreppe mit Scheuersaugmaschine'],
+                ['arbeiten/hauseingang-altbau', 'Gereinigter Eingangsflur mit Fliesen in einem Altbau'],
+                ['arbeiten/scheuersaugmaschine', 'Scheuersaugmaschine auf dem Steinboden einer Gemeinschaftsfläche'],
+                ['arbeiten/treppenhaus', 'Bodenreinigung im Eingang einer Wohnanlage'],
+            ],
             intro: 'Ob Altbau in Haidhausen oder Wohnanlage im Umland: Umfang und Rhythmus der Hausflurreinigung richten sich nach Etagen, Material und Nutzung.',
             blocks: [
                 ['Treppen, Podeste und Geländer', 'Wir kehren oder saugen und wischen Stufen und Podeste von oben nach unten. Handläufe und Geländer reinigen wir mit, weil sie täglich angefasst werden.'],
@@ -291,6 +303,12 @@ export default {
         },
         details: {
             h2: 'Was zur *Bauendreinigung* gehört',
+            photos: [
+                ['arbeiten/neubau-wohnung', 'Fensterfront einer Neubauwohnung bei der Endreinigung'],
+                ['arbeiten/treppenhaus-einfamilienhaus', 'Gereinigter Fliesenboden in einem Einfamilienhaus'],
+                ['arbeiten/neubau-bad', 'Bad im Neubau nach der Bauendreinigung'],
+                ['arbeiten/treppenhaus', 'Eingangsbereich einer Wohnanlage bei der Reinigung'],
+            ],
             intro: 'Die Bauendreinigung heißt auch Baufeinreinigung oder Bauschlussreinigung. Sie findet statt, wenn alle Gewerke fertig sind, und macht das Objekt bezugsfertig. Während der Bauzeit übernimmt das die [Baureinigung](baureinigung).',
             blocks: [
                 ['Glasflächen, Rahmen und Falze', 'Wir entfernen Folien und Etiketten, reinigen Scheiben und Rahmen und holen den Staub aus den Fensterfalzen. Klares Glas lässt neue Räume sofort fertig wirken.'],
