@@ -1,6 +1,7 @@
 /*
  * GoganBau & Gebäudereinigung — all website content in one place.
  * Edit text here; every page is generated from this file (see site/pages.js).
+ * The long texts of the service pages (problem, solution, details, benefits, steps) are in landing.js.
  *
  * SEO: titles (browser tab / Google result, best 50–60 characters) and descriptions
  * (grey text under the Google result, best 120–160 characters) carry the keywords from
@@ -64,14 +65,6 @@ export default {
         ['Ständig neue Gesichter', 'Jedes Mal jemand anderes – und niemand weiß, was vereinbart war.', 'Bei uns: ein fester Ansprechpartner.'],
         ['Absprachen ohne Verlass', 'Termine und Aufgaben werden nicht eingehalten, Sie müssen alles nachkontrollieren.', 'Bei uns: ein klarer Reinigungsplan.'],
         ['Niemand erreichbar', 'Wenn es schnell gehen muss, geht niemand ans Telefon.', 'Bei uns: rund um die Uhr erreichbar.'],
-    ],
-
-    // Same section on demolition and montage pages: [title, problem, our answer].
-    painIntroBau: 'Auf der Baustelle zählt jeder Tag. Wenn Kapazität fehlt oder Abstimmungen hängen, gerät der ganze Bauablauf ins Stocken.',
-    painPointsBau: [
-        ['Kapazität fehlt', 'Ihr Team ist ausgelastet, der Zeitplan drückt – und der nächste Bauabschnitt wartet.', 'Bei uns: zusätzliche Kapazität als Subunternehmer.'],
-        ['Zu viele Firmen', 'Abbruch, Entkernung und Reinigung von verschiedenen Firmen bedeuten Abstimmung und Wartezeiten.', 'Bei uns: Abbruch und Reinigung aus einer Hand.'],
-        ['Niemand erreichbar', 'Wenn auf der Baustelle schnell etwas geklärt werden muss, geht niemand ans Telefon.', 'Bei uns: rund um die Uhr erreichbar.'],
     ],
 
     // "Ihre Vorteile auf einen Blick": [icon, title, text]. Only promise what we always do.
@@ -143,9 +136,8 @@ export default {
     },
 
     // The key of each service is its URL (/leistungen/<key>/).
-    // title: name in menus and lists · short: one line on the home page · text: intro on the service
-    // page · body: the paragraphs below it · seoTitle / description: for Google · area: Einsatzgebiet
-    // · h1: page heading (default "<title> in München")
+    // title: name in menus and lists · short: one line on the home page
+    // · the texts of the service page itself are in landing.js · seoTitle / description: for Google · area: Einsatzgebiet
     // · image: alt text of the service picture: public/images/leistungen/<key>.jpg (photo, shown as
     //   "Symbolbild") if present, else <key>.svg (drawn by site/illustrations.js)
     // · scope: "Leistungsumfang" list · faq: questions on the service page (only state facts).
@@ -158,12 +150,7 @@ export default {
             short: 'Innenabbruch und Teilabbruch.',
             seoTitle: 'Innenabbruch München & Bayern – Abbruchfirma | GoganBau',
             description:
-                'Abbrucharbeiten in München und ganz Bayern: Innenabbruch, Teilabbruch und manueller Abbruch von Innenwänden und Mauerwerk – für Bauunternehmen und Gewerbekunden.',
-            text: 'Innenabbruch und Teilabbruch – präzise, manuell und mit handgeführten Geräten.',
-            body: [
-                'Als Abbruchfirma in München und ganz Bayern übernehmen wir Abbrucharbeiten im Gebäudeinneren: Innenabbruch, Teilabbruch und den Abbruch von Innenwänden und Mauerwerk in Büro-, Gewerbe- und Wohngebäuden.',
-                'Wir arbeiten manuell und mit handgeführten Geräten – präzise und kontrolliert. Bauunternehmen und Gewerbekunden setzen uns als Subunternehmer für einzelne Bauabschnitte oder als zusätzliche Kapazität ein, mit einem festen Ansprechpartner, der rund um die Uhr erreichbar ist.',
-            ],
+                'Abbrucharbeiten in München und ganz Bayern: Innenabbruch, Teilabbruch und manueller Abbruch von Wänden und Mauerwerk – für Bau und Gewerbe.',
             points: ['Innenabbruch und Teilabbruch', 'Innenwände und Mauerwerk', 'Manuell, präzise, kontrolliert'],
             image: 'Abbrucharbeiten: Arbeiter bricht eine Betonwand mit handgeführtem Abbruchhammer ab',
             scope: [
@@ -190,12 +177,7 @@ export default {
             short: 'Entkernung bis auf den Rohbau.',
             seoTitle: 'Entkernung München – Entkernungsfirma | GoganBau',
             description:
-                'Entkernung in München und ganz Bayern: Rückbau von Trennwänden, Decken, Bodenbelägen, Fliesen und Estrich – als Vorbereitung für Sanierung, Umbau oder Neubau.',
-            text: 'Entkernung bis auf den Rohbau – als Vorbereitung für Sanierung, Umbau oder Neubau.',
-            body: [
-                'Bei der Entkernung bauen wir Bestandsgebäude bis auf den Rohbau zurück: Trockenbau- und Trennwände, abgehängte Decken, Bodenbeläge, Fliesen und Estrich sowie Bäder und Küchen. Die Materialien trennen wir sauber, die Flächen werden beräumt.',
-                'Als Entkernungsfirma arbeiten wir für Bauunternehmen, Generalunternehmer und Sanierungsunternehmen in München und ganz Bayern – vor Sanierung, Umbau oder Neubau.',
-            ],
+                'Entkernung in München und ganz Bayern: Rückbau von Trennwänden, Decken, Bodenbelägen, Fliesen und Estrich – als Vorbereitung für Sanierung und Umbau.',
             points: ['Trennwände, Decken, Bodenbeläge', 'Fliesen, Estrich, Bäder, Küchen', 'Sauber getrennt und beräumt'],
             image: 'Entkernung: Arbeiter entfernen Putz und Innenausbau bis auf das Mauerwerk',
             scope: [
@@ -212,6 +194,7 @@ export default {
                 { q: 'Was kostet eine Entkernung?', a: 'Das hängt von Fläche und Aufbau ab – etwa ob Estrich, Fliesen oder abgehängte Decken entfernt werden. Für ein Angebot brauchen wir Ort, Umfang und Zeitraum – gern mit Fotos oder Plänen per WhatsApp oder über das Anfrageformular.' },
                 { q: 'Was bedeutet „Entkernung bis auf den Rohbau“?', a: 'Alle nichttragenden Bauteile und der Innenausbau werden entfernt: Trennwände, Decken, Bodenbeläge, Fliesen, Estrich und Einbauten. Übrig bleibt der Rohbau, auf dem Kernsanierung oder Umbau aufbauen.' },
                 { q: 'Entkernen Sie auch einzelne Wohnungen oder Etagen?', a: 'Ja. Wir entkernen einzelne Wohnungen, Etagen und Büroflächen ebenso wie ganze Gewerbeimmobilien – in München und in ganz Bayern.' },
+                { q: 'Was ist der Unterschied zwischen Entkernung und Rückbau?', a: 'Bei der Entkernung wird der gesamte Innenausbau entfernt, bis der Rohbau frei liegt. Beim selektiven Rückbau werden nur bestimmte Bauteile oder Abschnitte in fester Reihenfolge ausgebaut, zum Beispiel ein Mieterausbau.' },
             ],
         },
         rueckbau: {
@@ -222,11 +205,6 @@ export default {
             seoTitle: 'Rückbau München & Bayern – selektiver Rückbau | GoganBau',
             description:
                 'Rückbau in München und ganz Bayern: selektiver, abschnittsweiser Rückbau von Büro- und Gewerbeimmobilien als Vorbereitung für Umbau und Sanierung.',
-            text: 'Selektiver Rückbau in klarer Reihenfolge – damit Umbau und Sanierung ohne Verzögerung starten.',
-            body: [
-                'Als Rückbauunternehmen in München und ganz Bayern bauen wir Gebäudeteile selektiv und abschnittsweise zurück – die Materialien sortenrein getrennt. So bereiten wir Umbau und Sanierung von Büro- und Gewerbeimmobilien vor, ohne dass der Zeitplan ins Stocken gerät.',
-                'Jeder Schritt wird mit der Bauleitung abgestimmt. Für Bauunternehmen und Generalunternehmer arbeiten wir als Subunternehmer – für einzelne Abschnitte oder das gesamte Rückbauprojekt.',
-            ],
             points: ['Selektiv und abschnittsweise', 'Büro- und Gewerbeimmobilien', 'Abgestimmt mit der Bauleitung'],
             image: 'Rückbau: Arbeiter bauen Mauerwerk mit Brechstange und Abbruchhammer zurück, Material getrennt in Containern',
             scope: [
@@ -243,6 +221,7 @@ export default {
                 { q: 'Was ist selektiver Rückbau?', a: 'Beim selektiven Rückbau werden Bauteile Schritt für Schritt ausgebaut und die Materialien – etwa Holz, Metall, Gips und Bauschutt – direkt getrennt. So werden Flächen gezielt für Umbau oder Sanierung vorbereitet.' },
                 { q: 'Bauen Sie Mieterausbauten zurück?', a: 'Ja. Wir bauen Büro-, Laden- und Gewerbeflächen auf den vereinbarten Zustand zurück, zum Beispiel vor einem Mieterwechsel.' },
                 { q: 'Was kostet ein Rückbau?', a: 'Das hängt von Fläche, Bauteilen und Materialien ab. Für ein Angebot brauchen wir Ort, Umfang und Zeitraum – gern mit Fotos oder Plänen per WhatsApp oder über das Anfrageformular.' },
+                { q: 'Ist Rückbau im laufenden Betrieb möglich?', a: 'Wir arbeiten abschnittsweise und mit handgeführten Geräten. Ob und zu welchen Zeiten das neben dem laufenden Betrieb passt, klären wir vorab mit Ihnen, der Bauleitung oder der Verwaltung.' },
             ],
         },
         kernbohrungen: {
@@ -253,11 +232,6 @@ export default {
             seoTitle: 'Kernbohrungen München & Bayern – Kernbohrfirma | GoganBau',
             description:
                 'Kernbohrungen in München und ganz Bayern: Bohrungen in Beton und Stahlbeton für Lüftung, Klima, Sanitär, Elektro sowie Rohr- und Kabeldurchführungen.',
-            text: 'Präzise Kernbohrungen in Beton und Stahlbeton – für Leitungen, Rohre und Lüftung.',
-            body: [
-                'Als Kernbohrfirma in München und ganz Bayern führen wir Kernbohrungen (Diamantbohrungen) in Betonwänden, Stahlbetondecken und Betonböden aus – für Lüftungs- und Klimaanlagen, Heizung, Sanitär- und Elektroinstallationen sowie Rohr- und Kabeldurchführungen.',
-                'Bauunternehmen, Generalunternehmer und Haustechnik-Firmen setzen uns als Subunternehmer bei Neubau, Umbau und Sanierung ein – abgestimmt mit der Bauleitung und dem Ablauf der Gewerke.',
-            ],
             points: ['Beton und Stahlbeton', 'Wände, Decken und Böden', 'Für Lüftung, Sanitär, Elektro'],
             image: 'Kernbohrung in einer Betonwand mit wandgeführtem Kernbohrgerät und Wasserkühlung',
             scope: [
@@ -274,6 +248,7 @@ export default {
                 { q: 'Was kostet eine Kernbohrung?', a: 'Der Preis hängt vor allem von Durchmesser, Bohrtiefe, Material und Anzahl der Bohrungen ab. Schicken Sie uns diese Angaben, gern mit Fotos – dann erhalten Sie ein Angebot.' },
                 { q: 'Wofür braucht man eine Kernbohrung?', a: 'Für saubere, runde Öffnungen in Beton und Stahlbeton – etwa für Lüftungs- und Klimaanlagen, Abwasser- und Heizungsrohre, Kabel oder Hausanschlüsse.' },
                 { q: 'Bohren Sie auch in Decken und Bodenplatten?', a: 'Ja. Wir führen Kernbohrungen in Wänden, Decken und Böden aus – in München und in ganz Bayern.' },
+                { q: 'Welche Angaben brauchen Sie für eine Kernbohrung?', a: 'Durchmesser, Bohrtiefe, Material, Anzahl und Lage der Bohrungen sowie Informationen zum Zugang. Ein Foto oder ein Plan mit markierten Positionen hilft zusätzlich.' },
             ],
         },
         unterhaltsreinigung: {
@@ -284,12 +259,6 @@ export default {
             seoTitle: 'Unterhaltsreinigung München – für Unternehmen | GoganBau',
             description:
                 'Unterhaltsreinigung in München: regelmäßige Reinigung von Büros, Geschäftsräumen und Gewerbeflächen – täglich, wöchentlich oder monatlich, nach festem Plan.',
-            text: 'Regelmäßige Reinigung nach festem Plan – täglich, wöchentlich oder monatlich.',
-            body: [
-                'Bei der Unterhaltsreinigung reinigen wir Ihre Räume regelmäßig nach einem festen Plan: Böden, Arbeitsflächen, Sanitäranlagen, Küchen und Aufenthaltsräume. So bleiben Büros, Geschäftsräume und Gewerbeflächen dauerhaft gepflegt.',
-                'Den Rhythmus legen Sie fest – täglich, wöchentlich oder monatlich. Für Unternehmen, Gewerbemieter und Hausverwaltungen übernehmen wir die Unterhaltsreinigung mit einem direkten Ansprechpartner.',
-                'Typische Objekte sind Büros und Kanzleien, Ladenflächen und Showrooms, Praxen sowie Gemeinschaftsflächen in Gewerbe- und Wohnimmobilien. Ob Sie zum ersten Mal eine Reinigungsfirma beauftragen oder Ihre Reinigungsfirma wechseln möchten: Reinigungsplan, Reinigungsintervalle und Zeiten stimmen wir mit Ihnen ab – zum Beispiel früh morgens oder abends außerhalb der Geschäftszeiten.',
-            ],
             points: ['Fester Reinigungsplan', 'Täglich, wöchentlich oder monatlich', 'Büros, Geschäftsräume, Gewerbe'],
             image: 'Unterhaltsreinigung im Büro: Glastür wird gereinigt, Boden gesaugt, Reinigungswagen im Einsatz',
             scope: [
@@ -317,12 +286,6 @@ export default {
             seoTitle: 'Büroreinigung München – Büroreinigungsfirma | GoganBau',
             description:
                 'Büroreinigung in München: regelmäßige Reinigung von Büroräumen, Besprechungsräumen, Empfang, Teeküchen und Sanitär – nach Absprache auch nach Feierabend.',
-            text: 'Wir reinigen Büros, Kanzleien und Gewerbeflächen in München – regelmäßig und zu abgestimmten Zeiten. Den Leistungsumfang und Reinigungsrhythmus legen wir gemeinsam mit Ihnen fest.',
-            body: [
-                'Als Büroreinigungsfirma in München reinigen wir Arbeitsplätze, Besprechungs- und Konferenzräume, Empfangsbereiche, Teeküchen und Sanitärbereiche – täglich, wöchentlich oder in dem Rhythmus, den Sie brauchen.',
-                'Damit Ihr Team ungestört arbeiten kann, stimmen wir die Reinigungszeiten mit Ihnen ab – auf Wunsch auch nach Feierabend. Für kleine Büros ebenso wie für größere Bürogebäude.',
-                'Zur Büroreinigung gehören Schreibtische, Konferenztische und Fensterbänke, Glastüren und Türklinken, Teeküche, Sozialräume und Büro-WCs. Wir reinigen kleine Büros und Kanzleien ebenso wie Großraumbüros, Agenturen und Coworking-Flächen – täglich oder zum Beispiel zwei- bis dreimal pro Woche, diskret und nach Feierabend.',
-            ],
             points: ['Arbeitsplätze und Besprechungsräume', 'Empfang, Teeküche, Sanitär', 'Zeiten nach Absprache'],
             image: 'Büroreinigung: Schreibtische werden gereinigt und Böden gesaugt',
             scope: [
@@ -349,13 +312,7 @@ export default {
             short: 'Intensivreinigung von Böden und Flächen.',
             seoTitle: 'Grundreinigung München – Intensivreinigung | GoganBau',
             description:
-                'Grundreinigung in München: gründliche Intensivreinigung von Büros, Gewerbeflächen, Böden und Sanitäranlagen – wenn die regelmäßige Reinigung nicht mehr ausreicht.',
-            text: 'Gründliche Intensivreinigung – wenn die regelmäßige Reinigung nicht mehr ausreicht.',
-            body: [
-                'Bei der Grundreinigung entfernen wir hartnäckige Verschmutzungen, die bei der laufenden Unterhaltsreinigung nicht erfasst werden – auf Böden, Oberflächen und in Sanitäranlagen. So bringen wir Büros, Geschäftsräume und Gewerbeflächen wieder in einen gepflegten Grundzustand.',
-                'Typische Anlässe sind ein Mieterwechsel, ein Umzug oder der Start einer neuen Unterhaltsreinigung. Termin und Umfang stimmen wir direkt mit Ihnen ab.',
-                'Wir reinigen Hartböden wie Fliesen, PVC und Linoleum gründlich, entfernen Kalk in Sanitärräumen und reinigen auch schwer zugängliche Stellen, Türen, Zargen, Fußleisten und Heizkörper. Häufige Anlässe sind die Grundreinigung nach Auszug oder vor der Neuvermietung, nach längerem Leerstand, nach Handwerkerarbeiten oder als jährliche Grundreinigung – gern auch in den Betriebsferien, damit Ihr Betrieb ungestört bleibt.',
-            ],
+                'Grundreinigung in München: Intensivreinigung von Büros, Gewerbeflächen, Böden und Sanitäranlagen – wenn die regelmäßige Reinigung nicht ausreicht.',
             points: ['Bodenreinigung und Oberflächen', 'Sanitäranlagen', 'Vor Mieterwechsel oder Neustart'],
             image: 'Grundreinigung eines Bodens mit Einscheibenmaschine',
             scope: [
@@ -382,13 +339,7 @@ export default {
             short: 'Saubere Treppenhäuser und Eingänge.',
             seoTitle: 'Treppenhausreinigung München – Hausverwaltungen | GoganBau',
             description:
-                'Treppenhausreinigung in München: regelmäßige Reinigung von Treppenhäusern, Eingangsbereichen und Fluren – für Hausverwaltungen, Mehrfamilienhäuser und Wohnanlagen.',
-            text: 'Regelmäßige Reinigung von Treppenhäusern, Eingängen und Fluren – im festen Rhythmus.',
-            body: [
-                'Wir reinigen Treppenhäuser, Eingangsbereiche, Flure und Geländer in festen Intervallen – damit Bewohner, Mitarbeiter und Besucher einen gepflegten ersten Eindruck bekommen.',
-                'Für Hausverwaltungen und Eigentümer von Mehrfamilienhäusern, Wohnanlagen und Gewerbeimmobilien übernehmen wir die Treppenhausreinigung regelmäßig nach Plan, mit einem direkten Ansprechpartner für Fragen und Änderungen.',
-                'Zur Treppenhausreinigung – auch Hausflurreinigung oder Stiegenhausreinigung genannt – gehören Treppenstufen und Podeste, Handläufe und Geländer, Eingangsbereich und Haustür, Briefkastenanlage und Klingelschilder sowie Kellerabgänge. Nach dem Winter entfernen wir Streusalzränder und Splitt aus dem Eingangsbereich, damit Ihre Wohnanlage gepflegt aussieht.',
-            ],
+                'Treppenhausreinigung in München: regelmäßige Reinigung von Treppen, Eingängen und Fluren – für Hausverwaltungen, WEGs und Wohnanlagen.',
             points: ['Treppen, Flure und Eingänge', 'Fester Reinigungsrhythmus', 'Mehrfamilienhäuser und Wohnanlagen'],
             image: 'Treppenhausreinigung: Geländer wird gereinigt und Treppe gewischt',
             scope: [
@@ -416,12 +367,6 @@ export default {
             seoTitle: 'Baureinigung & Baustellenreinigung München | GoganBau',
             description:
                 'Baureinigung und Baustellenreinigung in München: Grob- und Bauzwischenreinigung während der Bauphase – für Bauunternehmen, Generalunternehmer und Bauträger.',
-            text: 'Grob- und Zwischenreinigung während der Bauphase – für sichere Wege und saubere Übergaben.',
-            body: [
-                'Während der Bauphase übernehmen wir die Baustellenreinigung in München: Grobreinigung, Bauzwischenreinigung und die Beräumung von Bauabfällen – für freie, sichere Laufwege bei Neubau, Umbau und Sanierung.',
-                'Bauunternehmen, Generalunternehmer und Bauträger setzen uns als Subunternehmer für die Baureinigung ein – regelmäßig nach Plan oder kurzfristig vor einer Übergabe zwischen den Gewerken.',
-                'Typische Einsätze sind die Reinigung nach Rohbau, Trockenbau oder Malerarbeiten, nach Entkernung, Abbruch und Rückbau sowie nach Sanierung und Umbau. Wir reinigen baubegleitend nach Bauabschnitten und übergeben Flächen besenrein – im Wohnungsbau, Gewerbebau und bei Bürokomplexen. Weil wir selbst Abbruch und Entkernung ausführen, bekommen Sie Abbruch und Baureinigung auf Wunsch aus einer Hand.',
-            ],
             points: ['Grob- und Zwischenreinigung', 'Sichere Laufwege', 'Saubere Übergaben zwischen Gewerken'],
             image: 'Baureinigung auf der Baustelle: Bauschutt wird zusammengekehrt und Baustaub gesaugt',
             scope: [
@@ -448,13 +393,7 @@ export default {
             short: 'Baufeinreinigung vor der Abnahme.',
             seoTitle: 'Bauendreinigung & Baufeinreinigung München | GoganBau',
             description:
-                'Bauendreinigung in München: Baufeinreinigung und Bauschlussreinigung vor der Abnahme – Glasflächen, Rahmen, Böden und Sanitär, übergabefertig für Ihren Bauherrn.',
-            text: 'Gründliche Endreinigung vor der Abnahme – übergabefertig für Ihren Bauherrn.',
-            body: [
-                'Vor der Abnahme sorgen wir mit der Bauendreinigung (Baufeinreinigung, Bauschlussreinigung) dafür, dass Neubau, Umbau oder Renovierung übergabefertig sind: Glasflächen und Rahmen, Böden, Sanitärbereiche und alle sichtbaren Oberflächen.',
-                'Für Bauunternehmen und Bauträger übernehmen wir die Bauendreinigung als Subunternehmer – termingenau zur Übergabe an den Bauherrn oder Mieter, auch bei Wohnanlagen und Gewerbeimmobilien.',
-                'Zur Bauendreinigung gehören auch Fensterfalze und Rahmen, das Entfernen von Etiketten, Schutzfolien sowie Klebe- und Silikonresten, Türen und Zargen, Steckdosen, Lichtschalter und Heizkörper, Bäder, WCs und Einbauküchen. Wir reinigen Mehrfamilienhäuser und Wohnanlagen, Bürogebäude, Ladenflächen und Praxen nach Neubau, Kernsanierung oder Innenausbau – staubfrei und bereit für die Schlüsselübergabe.',
-            ],
+                'Bauendreinigung in München: Baufeinreinigung und Bauschlussreinigung vor der Abnahme – Glasflächen, Rahmen, Böden und Sanitär, fertig zur Übergabe.',
             points: ['Glasflächen und Rahmen', 'Böden und Sanitär', 'Bereit für die Abnahme'],
             image: 'Bauendreinigung im Neubau: Fensterrahmen und Böden werden vor der Übergabe gereinigt',
             scope: [
@@ -481,13 +420,7 @@ export default {
             short: 'Gewerbliche Reinigung und Sonderreinigung.',
             seoTitle: 'Gebäudereinigung München – Reinigungsfirma | GoganBau',
             description:
-                'Gebäudereinigung in München: gewerbliche Reinigung und Sonderreinigung für Unternehmen, Gewerbeimmobilien und Hausverwaltungen – mit direktem Ansprechpartner.',
-            text: 'Gewerbliche Gebäudereinigung und Sonderreinigung – alles aus einer Hand.',
-            body: [
-                'Als Reinigungsfirma in München übernehmen wir die Gebäudereinigung gewerblicher Objekte – Geschäftsräume, Gewerbe- und Verwaltungsflächen. Von der regelmäßigen Unterhaltsreinigung über Büro- und Treppenhausreinigung bis zur Grundreinigung erhalten Sie alles aus einer Hand.',
-                'Für Unternehmen und Hausverwaltungen bieten wir zusätzlich Sonderreinigungen nach Bedarf. Sie haben einen direkten Ansprechpartner, der Termine und Leistungsumfang mit Ihnen abstimmt.',
-                'Wir reinigen Bürogebäude, Geschäftshäuser, Wohnanlagen und Gewerbeimmobilien – als Gebäudereinigungsfirma für Unternehmen, Hausverwaltungen und Immobilieneigentümer in München und im Umkreis bis 50 km. Eine regelmäßige Objektreinigung trägt zum Werterhalt Ihrer Immobilie bei; die laufende Reinigung übernehmen wir mit festem Ansprechpartner.',
-            ],
+                'Gebäudereinigung in München: gewerbliche Reinigung und Sonderreinigung für Unternehmen und Hausverwaltungen – mit direktem Ansprechpartner.',
             points: ['Gewerbe- und Verwaltungsflächen', 'Sonderreinigung nach Bedarf', 'Alles aus einer Hand'],
             image: 'Gebäudereinigung am Eingang eines Bürogebäudes: Glasflächen und Eingangsbereich werden gereinigt',
             scope: [
@@ -504,6 +437,7 @@ export default {
                 { q: 'Welche Gebäude reinigen Sie?', a: 'Bürogebäude, Gewerbeimmobilien, Praxen, Wohnanlagen und Treppenhäuser – in München und im Umkreis von bis zu 50 km.' },
                 { q: 'Was ist eine Sonderreinigung?', a: 'Eine einmalige Reinigung außerhalb des normalen Plans – etwa nach einem Umbau, einer Veranstaltung oder vor einem Mieterwechsel.' },
                 { q: 'Was kostet Gebäudereinigung?', a: 'Das hängt von Gebäude, Fläche und Reinigungsrhythmus ab. Nennen Sie uns diese Angaben – dann erhalten Sie ein Angebot.' },
+                { q: 'Können wir auch nur einzelne Leistungen beauftragen?', a: 'Ja. Sie können zum Beispiel mit der Treppenhausreinigung beginnen und später Büroreinigung oder eine Grundreinigung ergänzen. Ihr Ansprechpartner bleibt derselbe.' },
             ],
         },
         praxisreinigung: {
@@ -514,12 +448,6 @@ export default {
             seoTitle: 'Praxisreinigung München – Arztpraxen | GoganBau',
             description:
                 'Praxisreinigung in München: gründliche, regelmäßige Reinigung von Arzt- und Therapiepraxen – Wartebereiche, Behandlungsräume und Sanitär.',
-            text: 'Gründliche Reinigung von Arzt- und Therapiepraxen – nach Absprache außerhalb der Sprechzeiten.',
-            body: [
-                'In Arzt- und Therapiepraxen kommt es auf Sauberkeit besonders an. Wir reinigen Wartebereiche, Empfang, Behandlungsräume und Sanitärbereiche gründlich und in festen Intervallen.',
-                'Damit der Praxisbetrieb nicht gestört wird, stimmen wir die Reinigungszeiten mit Ihnen ab – auf Wunsch auch außerhalb der Sprechzeiten.',
-                'Wir reinigen Arztpraxen, Zahnarztpraxen, Facharzt- und Gemeinschaftspraxen sowie Physiotherapie- und Psychotherapiepraxen: Behandlungs- und Sprechzimmer, Behandlungsliegen und Stühle, Wartezimmer, Patienten- und Personal-WCs sowie Sozialräume. Kontaktflächen wie Türklinken, Handläufe und Lichtschalter reinigen wir besonders gründlich; Verbrauchsmaterial wie Seife und Papierhandtücher füllen wir nach Absprache auf.',
-            ],
             points: ['Wartebereich und Empfang', 'Behandlungsräume und Sanitär', 'Zeiten nach Ihrer Praxis'],
             image: 'Praxisreinigung: Behandlungsliege wird desinfiziert, Boden gesaugt',
             scope: [
@@ -546,13 +474,24 @@ export default {
             seoTitle: 'Tektalan-Montage München – Dämmplatten | GoganBau',
             description:
                 'Tektalan-Montage in München: fachgerechte Montage von Tektalan-Dämmplatten an Decken und Wänden in Tiefgaragen, Kellern und Gewerbeflächen.',
-            text: 'Montage von Tektalan-Dämmplatten an Decken und Wänden – für Wärme-, Brand- und Schallschutz.',
-            body: [
-                'Wir montieren Tektalan-Dämmplatten an Decken und Wänden – für Wärme-, Brand- und Schallschutz. Typische Einsatzorte sind Tiefgaragen, Keller und Gewerbeflächen.',
-                'Als Subunternehmer übernehmen wir die Montage termingerecht im Ablauf Ihrer Baustelle und stimmen uns direkt mit der Bauleitung ab.',
-            ],
             points: ['Tiefgaragen, Keller, Gewerbeflächen', 'Decken- und Wandmontage', 'Fachgerechte Befestigung'],
             image: 'Tektalan-Montage: Dämmplatten werden an der Betondecke montiert',
+            scope: [
+                'Montage von Tektalan-Dämmplatten',
+                'Deckenmontage in Tiefgaragen und Kellern',
+                'Wandmontage in Gewerbeflächen',
+                'Zuschnitt an Rohren, Stützen und Kanten',
+                'Für Wärme-, Brand- und Schallschutz',
+                'Abschnittsweise nach Bauablauf',
+                'Abgestimmt mit der Bauleitung',
+                'Als Subunternehmer für Bauunternehmen',
+            ],
+            faq: [
+                { q: 'Was sind Tektalan-Platten?', a: 'Tektalan-Platten sind mehrschichtige Dämmplatten mit einer Oberfläche aus Holzwolle. Sie werden an Decken und Wänden eingesetzt, wenn Wärme-, Brand- und Schallschutz gefragt sind.' },
+                { q: 'Wo werden Tektalan-Platten montiert?', a: 'Typische Orte sind Tiefgaragen, Keller und Gewerbeflächen – also Bereiche, in denen die Decke sichtbar bleibt und trotzdem gedämmt werden soll.' },
+                { q: 'Was kostet die Montage?', a: 'Das hängt von Fläche, Deckenhöhe, Plattenstärke und der Anzahl der Zuschnitte ab. Schicken Sie uns diese Angaben, gern mit Plan oder Fotos – dann erhalten Sie ein kostenloses Angebot.' },
+                { q: 'Arbeiten Sie als Subunternehmer?', a: 'Ja. Wir übernehmen die Montage für Bauunternehmen als eigenen Abschnitt und stimmen Termine und Reihenfolge mit der Bauleitung ab.' },
+            ],
         },
         logistik: {
             group: 'montage',
@@ -561,13 +500,24 @@ export default {
             seoTitle: 'Baustellenlogistik München – Koordination | GoganBau',
             description:
                 'Baustellenlogistik in München: Wir koordinieren Materialbedarf, Lieferungen, Lagerflächen und Einsatzzeiten, damit Ihre Gewerke ohne Leerlauf arbeiten.',
-            text: 'Wir koordinieren Material, Lieferungen und Einsatzzeiten – damit Ihre Gewerke ohne Leerlauf arbeiten.',
-            body: [
-                'Wir planen Materialbedarf, Anlieferfenster und Lagerflächen und stimmen die Einsatzzeiten der Gewerke aufeinander ab. So entstehen weniger Wartezeiten und weniger Stillstand auf der Baustelle.',
-                'Unser Schwerpunkt liegt auf Koordination und Organisation – für Bauunternehmen, die bei der Baustellenorganisation Entlastung brauchen.',
-            ],
             points: ['Materialbedarf und Lieferungen', 'Anlieferfenster und Lagerflächen', 'Einsatzzeiten der Gewerke'],
             image: 'Baustellenlogistik: Materialanlieferung wird auf der Baustelle koordiniert',
+            scope: [
+                'Materialbedarf nach Bauzeitenplan',
+                'Anlieferfenster mit Lieferanten abstimmen',
+                'Abladestellen und Zufahrten planen',
+                'Lagerflächen auf der Baustelle einteilen',
+                'Einsatzzeiten der Gewerke koordinieren',
+                'Ansprechpartner für Rückfragen',
+                'Entlastung der Bauleitung',
+                'Für Bauunternehmen in München',
+            ],
+            faq: [
+                { q: 'Was gehört zur Baustellenlogistik?', a: 'Bei uns gehören dazu die Planung des Materialbedarfs, die Abstimmung von Anlieferfenstern und Lagerflächen sowie die Koordination der Einsatzzeiten der Gewerke.' },
+                { q: 'Fahren Sie auch selbst Material?', a: 'Nein. Wir koordinieren Lieferungen und Abläufe, Transporte mit eigenen Fahrzeugen bieten wir nicht an.' },
+                { q: 'Wann lohnt sich externe Koordination?', a: 'Vor allem bei engen Baustellen, vielen Gewerken oder wenn die Bauleitung mit Lieferungen und Rückfragen stark ausgelastet ist.' },
+                { q: 'Was kostet Baustellenlogistik?', a: 'Das richtet sich nach Dauer, Größe der Baustelle und Umfang der Koordination. Beschreiben Sie uns Ihr Projekt – dann erhalten Sie ein kostenloses Angebot.' },
+            ],
             note: 'Wir koordinieren – Transporte mit eigenen Fahrzeugen bieten wir nicht an.',
         },
     },

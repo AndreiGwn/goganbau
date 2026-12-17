@@ -211,3 +211,8 @@
         scroll-behavior: auto !important;
     }
 }
+
+/* Room for the marker box, so it never covers the line above or below (unlayered: beats leading-* utilities). */
+:is(h1, h2):has(.hl) {
+    line-height: 1.3;
+}
